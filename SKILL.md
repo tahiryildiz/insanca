@@ -173,7 +173,7 @@ Dosyalardaki "Sonra" örnekleri kalıbın nasıl kırılacağını gösterir. İ
 7. **Uydurma örnek ve vaka süsü.** "Ayşe Hanım adında bir girişimci", kaynaksız "%40 arttı".
 
 ### Dil ve dilbilgisi: `references/kaliplar/dil.md`
-8. **Yapay zeka kelimeleri ve şablon cümleler.** kapsamlı, kilit, yenilikçi, değer katmak, ekosistem, adeta, yadsınamaz, kusursuz bir şekilde; tek tük değil, kümelenme işarettir.
+8. **Yapay zeka kelimeleri ve şablon cümleler.** kapsamlı, kilit, yenilikçi, değer katmak, ekosistem, adeta, yadsınamaz, kusursuz bir şekilde, büyük ölçüde, belirgin biçimde, kıyasla, bu tür; tek tük değil, kümelenme işarettir. Kelimeyi resmileştirme de buradadır: sene → yıl, sadece → yalnızca, lazım → gerek; yazarın gündelik kelimesini koru.
 9. **"Mesele X değil, Y" ve "sadece X değil, aynı zamanda Y".** Geçmiş zaman, kesik, üç aşamalı ret ve "yerine" kılıkları dahil; "değil" üçü geçerse iskelet olmuştur.
 10. **Üçleme.** Üç sıfat, üç örnek, üç fayda üst üste.
 11. **Yalancı aralık.** Ölçeği olmayan "X'ten Y'ye kadar".

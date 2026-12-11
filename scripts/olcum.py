@@ -89,6 +89,18 @@ AI_WORDS = [
     "çığır aç", "devrim niteliğinde", "oyun değiştirici", "oyunun kurallarını",
     "derinlemesine", "dinamik dünya", "günün sonunda", "goblen", "unutulmaz bir deneyim",
     "sizi bekliyor", "potansiyelini", "ezber boz", "fark yarat", "yolculuğun", "yolculuğu",
+    # Bilge-9B ölçümü (Aralık 2026): insan yazısında neredeyse hiç geçmeyen, YZ'de yığılan kalıplar
+    "büyük ölçüde", "önemli ölçüde", "ne ölçüde", "belirgin biçimde", "belirgin şekilde", "belirgin bir",
+    "kıyasla", "bu tür", "tür bir", "bu kez", "aracılığıyla", "mümkündür", "söylenebilir", "açıktır",
+    "belirtmek isterim", "belirtmek gerekir", "biridir", "açıkça", "yer almaktadır", "bu alanda",
+    "daha ayrıntılı", "yüksek kaliteli", "değerli bir", "bir yapıya", "buna karşın",
+]
+
+# Gündelik kelime → YZ'nin koyduğu resmi karşılığı (Bilge-9B ölçümü, Aralık 2026). Önce/sonra karşılaştırmasında
+# gündelik kelime düşüp resmisi geldiyse metin resmileşmiştir (kayıt yükseltmesi, §8).
+REGISTER_UPGRADES = [
+    ("sene", "yıl"), ("halbuki", "oysa"), ("sadece", "yalnızca"), ("lazım", "gerek"),
+    ("genelde", "genellikle"), ("beraber", "birlikte"), ("mesela", "örneğin"), ("tabii", "elbette"),
 ]
 
 TECH_BUZZWORDS = [
@@ -390,6 +402,14 @@ def fact_lock(before_text, after_text):
         "kaybolan": sorted({n for n in before_names if not any(_same_name(n, x) for x in after_pool)}),
         "eklenen": sorted({n for n in after_names if not any(_same_name(n, x) for x in before_pool)}),
     }
+    upgrades = []
+    lb, la = tr_lower(before_text), tr_lower(after_text)
+    for plain, formal in REGISTER_UPGRADES:
+        n_b = len(re.findall(r"(?<!\w)" + plain, lb))
+        n_a = len(re.findall(r"(?<!\w)" + plain, la))
+        if n_b > n_a and len(re.findall(r"(?<!\w)" + formal, la)) > len(re.findall(r"(?<!\w)" + formal, lb)):
+            upgrades.append(f"{plain} → {formal}")
+    result["gündelik kelime"] = {"kaybolan": upgrades, "eklenen": []}
     return result
 
 

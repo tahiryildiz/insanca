@@ -9,6 +9,22 @@ Bu dosya SKILL.md'deki Kalıp Dizini'nin ayrıntısıdır. Kalıp numaraları SK
 
 **Şablon cümleler:** "Bu durum, ...i beraberinde getiriyor", "Öne çıkan başlıklar arasında ... yer alıyor", "Bu çerçevede değerlendirildiğinde", "... giderek daha önemli hale geliyor", "Bu çalışmanın amacı, ... konusunu kapsamlı bir biçimde ele almaktır", "İşte tam da bu yüzden ..." (vurgu anonsu; bkz. Gerçek Türkçe kural 6: vurguyu kalıpla değil tekrar ve devrikle yap)
 
+**Ölçüyle bulunanlar (Bilge-9B, Aralık 2026):** büyük / önemli / ne ölçüde, belirgin biçimde / şekilde, ...e kıyasla, bu tür, tür bir, bu kez, aracılığıyla, mümkündür, söylenebilir, açıktır, belirtmek isterim / gerekir, ...lerinden biridir, açıkça, yer almaktadır, bu alanda, yüksek kaliteli, değerli bir. 4.735 insan paragrafı (2023 öncesi bloglar ve telifi düşmüş öyküler) bir yapay zekaya "daha açık ve profesyonel yaz" denerek yeniden yazdırıldı; bu kalıplar insan hallerinde neredeyse hiç geçmiyor, yapay zeka hallerinde onlarca, yüzlerce kez geçiyor. Yerine: "çok, epey, ne kadar", "açıkça, gözle görülür" ya da hiç, "...e göre", "böyle, bu sefer", "ile", doğrudan söylemek.
+
+**Kelimeyi resmileştirme (kayıt yükseltmesi):** Yapay zeka yazarın gündelik kelimesini her seferinde resmi karşılığıyla değiştirir. Tek tek hepsi doğru Türkçedir; işaret, bütün seçimlerin aynı yöne gitmesidir. Aynı ölçümde insanın "sene" yazdığı paragrafların %95'inde yapay zeka "yıl" yazdı, "sene"yi bıraktığı hiç olmadı:
+
+| İnsan | Yapay zeka | Oran |
+|---|---|---|
+| sene | yıl | %95 |
+| halbuki | oysa | %81 |
+| sadece | yalnızca | %78 |
+| lazım | gerek | %67 |
+| genelde | genellikle | %60 |
+| beraber | birlikte | %60 |
+| mesela | örneğin | %52 |
+
+"Tabii, hele, kere, falan, malum, sanıyorum, vs." gibi sözleri yapay zeka neredeyse hiç kullanmaz. Kural: Yeniden yazarken yazarın gündelik kelimesini koru, resmisiyle değiştirme; sıfırdan yazarken iki kaydı karıştır. Resmi sicilde (akademik, hukuki, kurumsal) resmi kelime doğrudur, bu kural uygulanmaz. Betik önce/sonra karşılaştırmasında düşen gündelik kelimeyi "Olgu kilidi" bölümünde gösterir.
+
 **Sorun:** Bu kelimeler ve cümle iskeletleri 2023 sonrası Türkçe metinlerde çok daha sık görülür ve genellikle bir arada gelir. Tek tük geçmeleri normaldir; kümelenmeleri imzadır.
 
 **Önce:**
