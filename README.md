@@ -8,7 +8,7 @@ ChatGPT'ye Türkçe bir yazı yazdırdın ve okuyunca sen bile "bunu yapay zeka 
 
 İnsanca bu sorunu çözmek için var. Bir agent skill'i olarak metni alıyor, yapay zeka kokusunu tek tek teşhis ediyor ve gerçek bir insanın kaleminden çıkmış gibi okunana kadar yeniden yazıyor. Tamamı düz Markdown olduğu için skill destekleyen her ortamda (Claude Code, OpenCode, Codex vb.) çalışıyor.
 
-İki parçadan oluşuyor: **56 kalıp** yapay zeka izini yakalıyor, **17 akış kuralı** da boşalan yere gerçek Türkçenin ritmini koyuyor. Çünkü kalıp temizlemek işin yarısı; "kapsamlı"yı silip yerine steril bir cümle bırakırsan metin yine kağıt tadı verir.
+İki parçadan oluşuyor: **56 kalıp** yapay zeka izini yakalıyor, **25 akış kuralı** da boşalan yere gerçek Türkçenin ritmini koyuyor. Çünkü kalıp temizlemek işin yarısı; "kapsamlı"yı silip yerine steril bir cümle bırakırsan metin yine kağıt tadı verir.
 
 ## Yapay zeka Türkçesi nasıl kokar?
 
@@ -113,7 +113,7 @@ Bu son grup en sinsi olanı, çünkü teller tek tek cümlelerde değil metnin i
 
 ## Gerçek Türkçe böyle akar
 
-Kalıpları temizlemek yetmiyor, boşalan yere bir şey koymak gerekiyor. Skill'in ikinci yarısı bu yüzden var: Gerçek Türkçe düzyazıdan çıkarılmış 17 akış kuralı. Kaynaklar sahici; 2012-2019 arası köşe yazıları, denemeler, bloglar, Ekşi Sözlük'ün beğenilen entry'leri, Hüseyin Rahmi Gürpınar romanı ve Türk kompozisyon geleneği. Birkaçı:
+Kalıpları temizlemek yetmiyor, boşalan yere bir şey koymak gerekiyor. Skill'in ikinci yarısı bu yüzden var: Gerçek Türkçe düzyazıdan çıkarılmış 25 akış kuralı. Kaynaklar sahici; 2012-2019 arası köşe yazıları, denemeler, bloglar, Ekşi Sözlük'ün beğenilen entry'leri, Hüseyin Rahmi Gürpınar romanı ve Türk kompozisyon geleneği. Birkaçı:
 
 - **Fiilleri virgülle zincirle.** Gerçek köşe yazarı tek cümlede on fiil dizer: "başvurdu, izin istedi, şehre gitti, kabirleri buldu, inceledi, rapor yazdı, gönderdi." Kısa cümleleri noktayla dizmek makine ritmi, virgülle akıtmak insan ritmi.
 - **Bağlacı gezdir.** "Çünkü" ve "ama" hep cümle başında oturmaz: "Onların da bir kısmı kayda düştü çünkü."
@@ -134,6 +134,8 @@ Modeller saymakta kötü olduğu için bu sayıları artık bir betik tutuyor. `
 ```bash
 python3 scripts/olcum.py metin.txt
 ```
+
+Kendi yazdığın bir metin varsa (README, eski bir yazı) betik yeni metnin ritmini onunla da karşılaştırıyor: `python3 scripts/olcum.py metin.txt --ses ornek.md` ortanca cümle boyunu, kısa ve uzun cümle payını ve en sık cümle sonunu yan yana koyuyor.
 
 Bu araştırmadan iki önemli ders çıktı:
 

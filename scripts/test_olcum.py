@@ -17,6 +17,8 @@ Case types (field "tur"):
   ceviri       metin, beklenen: "yakalanir" | "temiz" | "bilinen_kacak" (reported, not asserted)
   parca        metin, beklenen_cumle, beklenen_parca, beklenen_ceviri (optional)
   olgu         once, sonra, beklenen: "temiz"  or  beklenen_eklenen / beklenen_kaybolan: {etiket: [değerler]}
+  ses          metin, ornek, beklenen: "uyumlu" | "ayrik"  (--ses voice comparison)
+  kesik        metin, beklenen: true | false  (warning on the short-sentence share)
 
 Uses only the Python 3 standard library.
 """
@@ -71,6 +73,14 @@ def check(case):
                     if v not in lock[label][kind]:
                         missing.append(f"{kind} {label}: {v}")
         return not missing, ("eksik: " + ", ".join(missing)) if missing else "beklenenlerin hepsi raporda"
+    if t == "ses":
+        rows = olcum.voice_compare(olcum.measure(case["metin"]), olcum.measure(case["ornek"]))
+        off = [label for label, _, _, o in rows if o]
+        return bool(off) == (case["beklenen"] == "ayrik"), ", ".join(off) or "uyumlu"
+    if t == "kesik":
+        m = olcum.measure(case["metin"])
+        row = next(r for r in olcum.alarms(m) if r[0].startswith("Ortanca cümle"))
+        return (row[2] == "warn") == case["beklenen"], f"{row[1]} ({row[2]})"
     return False, f"bilinmeyen tür: {t}"
 
 

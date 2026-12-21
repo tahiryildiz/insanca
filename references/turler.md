@@ -149,6 +149,16 @@ Her metin türünün kendi doğru dili var. Şiirde dize kırılması yazarın k
 
 **Modül:** Platformların kesme noktası, ilk satır ve kapanış için: `references/moduller/sosyal-medya.md`.
 
+## Duyuru ve sürüm notu dili
+
+**Tanıma:** Bir ürünün, uygulamanın ya da projenin yenilik duyurusu: "Güncelleme:", "Yeni:", "Artık ...", sürüm numarası, değişiklik listesi. Sosyal medyada, e-postada, README'de ya da uygulama mağazasının "Yenilikler" bölümünde çıkıyor.
+
+**Dokunma:** Sürüm numarası, tarih, sayılar, özellik ve ayar adları, kırıcı değişiklik uyarısı.
+
+**Yapay zeka izi:** Bilgisi geciken anons ("Heyecan verici bir haberimiz var! 🚀" ve haber üç satır sonra), boş sıfat ("çok daha güçlü, daha akıllı, daha hızlı"), "deneyiminizi bir üst seviyeye taşıyoruz", "sizlerden gelen geri bildirimler doğrultusunda" girizgahı, her maddenin emoji ve kalın etiketle açılması.
+
+**Yazım dili:** İlk cümlede ne değiştiği, ardından okurun bundan sonra neyi farklı yapacağı ya da göreceği ("türünü söylemezseniz önce 'Nasıl bir metin?' diye soruyor"). Değişikliğin kanıtı ya da sayısı kaynaktaysa onu yaz, yoksa iddiayı büyütme. Ürünün kendi sesini koru: Yazar birinci tekil konuşuyorsa ("hazırladım") duyuru da öyle konuşur. Davranışı abartma: Bir özellik yalnız belli bir durumda çalışıyorsa ("tür belli değilse soruyor") duyuru "her seferinde" demesin, okur beklediği yerde göremeyince güveni sarsılır. İnsan duyurularında anons açılışı ancak bilgi hemen arkasından geliyorsa doğal ("📢 Mutlu edecek bir haberimiz var" ve sonraki satırda haberin kendisi; bkz. `references/moduller/sosyal-medya.md`).
+
 ## Sunum dili
 
 **Tanıma:** Slayt başlıkları, kısa maddeler, tablo hücreleri, konuşmacı notu; çoğu satır noktasız ve yüklemsiz.

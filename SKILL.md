@@ -1,6 +1,6 @@
 ---
 name: insanca
-version: 1.19.0
+version: 1.20.0
 description: |
   Türkçe metinlerdeki yapay zeka yazım izlerini tespit edip doğal, akıcı,
   insan elinden çıkmış gibi okunan Türkçeye çevirir. Türkçe bir metni
@@ -73,7 +73,11 @@ Kullanıcı kendi yazısından bir örnek verirse, yeniden yazmadan önce onu in
 
 2. **Yeniden yazımda o sesi taklit et.** Kalıpları temizlemekle kalma, yerine örnekteki dokunuşları koy. Yazar kısa cümle kuruyorsa uzun cümle üretme. "Şey", "falan" diyorsa "unsur", "bileşen" diye yükseltme.
 
-3. **Örnek verilmediyse** varsayılan davranışa dön (aşağıdaki KİŞİLİK VE RUH bölümündeki doğal, değişken, fikirli ses).
+3. **Yazar kendi ürünü, projesi ya da markası için yazdırıyorsa** ve o ürünün mevcut bir metni elindeyse (README, sitedeki metin, eski bir duyuru), kullanıcı ayrıca örnek vermese de onu ses örneği say. Hitabı (sen ya da siz), kişiyi (ben ya da biz) ve ritmi oradan al.
+
+4. **Ritmi betikle karşılaştır.** `olcum.py taslak.md --ses ornek.md` ortanca cümle boyunu, kısa ve uzun cümle payını ve en sık cümle sonunu yazarın örneğiyle yan yana koyar; "~" satırı metnin yazarın ritminden ayrıldığını gösterir. Bu karşılaştırma yapay zeka izi aramıyor (insan sayfalarında da kısa cümle bol), okurun "bu benim sesim değil" dediği farkı ölçüyor.
+
+5. **Örnek verilmediyse** varsayılan davranışa dön (aşağıdaki KİŞİLİK VE RUH bölümündeki doğal, değişken, fikirli ses).
 
 
 ## Sicil Ayarı
@@ -270,7 +274,7 @@ Rapor her ölçümü ✓ temiz, ~ dikkat, ! alarm diye işaretler ve önce → s
 - **Noktalama sayımı:** Uzun tire: 0, satır başı konuşma çizgisi hariç (bkz. §22). Noktalı virgül: metin başına bir iki taneden fazlaysa azalt. Şapkalı harf: 0 (bkz. §32).
 - **Üçleme yoğunluğu:** "X, Y ve Z" kalıbı bin kelimede iki üçten fazlaysa seyrelt (bkz. §10).
 - **İki nokta ve "asıl" sayımı:** İki nokta üst üste bin kelimede bir ikiden fazlaysa ve arkasından tek cümlelik vuruş geliyorsa boz; "asıl" kelimesi üçten fazla geçiyorsa vurguyu tekrar ve devrikle yeniden kur (bkz. §46).
-- **Doğal Türkçe referansı:** Yazılı Türkçenin ortalaması cümle başına 9-11 kelime, kelime başına yaklaşık 2,6 hecedir (iki bağımsız okunabilirlik çalışması aynı değerleri verir). Ortalaman bunun çok üstündeyse metin bürokratikleşmiş, çok altındaysa kesikleşmiş demektir; ama ortalamayı tuttururken varyansı öldürme (bkz. §14).
+- **Doğal Türkçe referansı:** İki okunabilirlik çalışması yazılı Türkçenin ortalamasını cümle başına 9-11 kelime, kelime başına yaklaşık 2,6 hece veriyor. Bunu alt sınır say, düzyazı hedefi değil: 2019-2022 arası 30 Türk landing sayfasında ortanca cümle 12 kelime (sayfaların onda biri 8'in altında, onda biri 17'nin üstünde), 853 e-postada 9 kelime. Ortalaman bunun çok üstündeyse metin bürokratikleşmiş, çok altındaysa kesikleşmiştir. Kısa cümle tek başına iz değil, insan landing sayfalarında da cümlelerin beşte biri 6 kelime ve altı; betik bu payı yalnız uçta (%45 üstü) işaretliyor. Doğru ölçü yazarın kendi ritmi: Örnek varsa `--ses` ile karşılaştır (bkz. Ses Kalibrasyonu). Ortalamayı tuttururken varyansı öldürme (bkz. §14).
 - **Okunabilirlik (Ateşman):** İstersen kaba puan hesapla: 198,825 − 40,175 × (hece/kelime) − 2,610 × (kelime/cümle). 70-89 kolay (blog, sosyal medya hedefi), 50-69 orta (kurumsal metin), 30 altı çok zor. Uzun heceli bürokratik kelime yığını puanı düşürür; "-maktadır" yüklü metinler burada da yakalanır.
 - **Bağlaç oranları:** İnsan metninde zıtlık bağlacı (ama, ancak) ekleyici bağlacın (ve, de/da) yaklaşık beşte biri, açıklama bağlacı ("yani") toplamın yüzde bir ikisi kadardır. Her paragrafta bir "ancak" dönüyorsa ya da her açıklama "yani" ile geliyorsa oran bozulmuştur.
 - **İlk-son paragraf örtüşmesi:** Kapanış, girişin kelimelerini geri çağırıyorsa yeniden yaz (bkz. §43).

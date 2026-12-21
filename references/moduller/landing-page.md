@@ -56,7 +56,7 @@ Yeniden yazarken bunlara yer aç, düzeltirken bunlara dokunma:
 - **Müşterinin ağzından soru başlığı:** "Neden BiP'e geçmeliyim?", "Sürücü müsünüz?". Soru başlığı kendi başına iz değil.
 - **Konuşma dili:** "Denesene!", "bi' de o kadar kolay ki" (BiTaksi). Yazım denetimi "bi'"yi düzeltmesin.
 - **Buton biçimleri:** Kısa etikette çıplak emir ("Ücretsiz dene"), uzun çağrıda "-(y)In" ("14 gün ücretsiz deneyin"), birinci kişi ("Üyeliğimi başlat"), biz-istek kipi ("Sizi arayalım", "Hediyeni iletelim").
-- **Kısa karşıtlık ve kesik cümle:** "Kopyala, yapıştır. Bu kadar.", "Kendisi sanal, etkisi gerçek." (Papara). Tek tük kullanıldığında insan işi.
+- **Kısa karşıtlık ve kesik cümle başlıkta, sloganda ve butonda:** "Kopyala, yapıştır. Bu kadar.", "Kendisi sanal, etkisi gerçek." (Papara). Tek tük kullanıldığında insan işi. Gövde metninde ise kısa cümleleri virgülle bağla (§15, akış kuralı 1): Başlık ve butonlar zaten kısa olduğu için gövdede de noktayla dizilen kısa cümleler sayfayı baştan sona kesik okutuyor.
 - **Zayıf yanı söylemek:** "Şimdilik İstanbul ve Ankara'dayız." (BiTaksi SSS). Bilgi kaynakta yoksa ekleme.
 
 
@@ -115,4 +115,4 @@ Fiyat, para birimi, vergi notu ("KDV dahil"), deneme süresi, iptal ve iade koş
 
 ## Ölçü
 
-Landing page gövdesi sicil olarak "Kurumsal, ürün, iş yazışması" satırında; slogan ve reklam başlığı "Reklam, slogan, kampanya adı" satırında (SKILL.md, Sicil Ayarı). Betiğin Title Case, geniş zaman ve "olur" sinyallerini slogan ve başlıkta dikkate alma. Kısa satırlar ritim ölçümüne girmiyor, ama çeviri kalıbı, ek uyumu ve olgu kilidi denetimine giriyor; satır satır çeviri testi (Süreç, 4. adım) yine şart. Kalkı da tek başına yapay zeka kanıtı değil: Samsung'un 2014'teki "Hayalinin peşinden git" sloganı insan elinden bir kalkı. Kalkıyı doğallık için düzelt, metnin kökeni hakkında hüküm verme.
+Landing page gövdesi sicil olarak "Kurumsal, ürün, iş yazışması" satırında; slogan ve reklam başlığı "Reklam, slogan, kampanya adı" satırında (SKILL.md, Sicil Ayarı). Betiğin Title Case, geniş zaman ve "olur" sinyallerini slogan ve başlıkta dikkate alma. Kısa satırlar ritim ölçümüne girmiyor, ama çeviri kalıbı, ek uyumu ve olgu kilidi denetimine giriyor; satır satır çeviri testi (Süreç, 4. adım) yine şart. Sayfa yazarın kendi ürünüyse ürünün mevcut metnini (README, eski sayfa) ses örneği al ve gövdeyi `--ses` ile karşılaştır. Kalkı da tek başına yapay zeka kanıtı değil: Samsung'un 2014'teki "Hayalinin peşinden git" sloganı insan elinden bir kalkı. Kalkıyı doğallık için düzelt, metnin kökeni hakkında hüküm verme.

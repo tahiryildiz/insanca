@@ -748,6 +748,9 @@ def measure(text):
         "fragments": len(a["fragments"]) + len(a["headings"]),
         "mean_sentence": round(mean, 1),
         "sentence_cv": round(cv, 2),
+        "median_sentence": statistics.median(lengths),
+        "short_share": round(sum(1 for x in lengths if x <= 6) / n_sentences, 2) if sentences else 0.0,
+        "long_share": round(sum(1 for x in lengths if x >= 15) / n_sentences, 2) if sentences else 0.0,
         "shortest": min(lengths),
         "longest": max(lengths),
         "short_chain": short_chain,
@@ -1063,6 +1066,14 @@ def alarms(m):
         add("Cümle boyu çeşitliliği", f"{cv:.2f}".replace(".", ","),
             "alarm" if cv < 0.35 else "warn" if cv < 0.40 else "ok",
             "değişim katsayısı; 0,35 altı metronom, 0,40 ve üstü insan aralığı")
+        # Human reference (Dec 2026 measurement): 30 Turkish landing pages 2019-2022 have a median sentence of
+        # 12 words and a median short-sentence share of 21% (p90 45%); 853 mailing-list emails have 9 words and 30%.
+        # Short sentences are therefore not an AI tell; only the extreme is flagged, the rest is a voice question (--ses).
+        add("Ortanca cümle, kısa ve uzun pay",
+            f"{m['median_sentence']:g} kelime · 6 ve altı {pct(m['short_share'])} · 15 ve üstü {pct(m['long_share'])}",
+            "warn" if m["sentences"] >= 8 and m["short_share"] > 0.45 else "info",
+            "insan landing sayfalarının onda birinde bile kısa cümle payı %45'i geçmiyor (§15); "
+            "tek başına iz değil, yazarın örneğiyle karşılaştır (--ses)")
         add("Geniş zamanla biten", pct(m["aorist_share"]),
             "alarm" if m["aorist_share"] > 0.40 else "warn" if m["aorist_share"] > 0.30 else "ok",
             "§56: okura dönük gövdede kof genel doğru; tanım, kural, şartname, slogan ve başlıkta doğal")
@@ -1176,7 +1187,7 @@ def alarms(m):
 MARKS = {"ok": "✓", "warn": "~", "alarm": "!", "info": "·"}
 
 
-def report(m, before=None, profile=None, lock=None):
+def report(m, before=None, profile=None, lock=None, voice=None):
     lines = []
     lines.append("insanca · sayısal denetim")
     if profile:
@@ -1211,7 +1222,38 @@ def report(m, before=None, profile=None, lock=None):
     if lock is not None:
         lines.append("")
         lines.extend(fact_lock_lines(lock))
+    if voice is not None:
+        lines.append("")
+        lines.extend(voice_lines(m, voice))
     return "\n".join(lines)
+
+
+def voice_compare(m, sample):
+    """Rows comparing the text's rhythm with the writer's own sample: (label, text value, sample value, off?)."""
+    # in a short text one sentence moves a share a lot: require more than one and a half sentences' worth of difference
+    step = 1.5 / max(1, min(m["sentences"], sample["sentences"]))
+    rows = [
+        ("Ortanca cümle", f"{m['median_sentence']:g} kelime", f"{sample['median_sentence']:g} kelime",
+         abs(m["median_sentence"] - sample["median_sentence"]) >= 3),
+        ("6 kelime ve altı", f"%{round(m['short_share'] * 100)}", f"%{round(sample['short_share'] * 100)}",
+         abs(m["short_share"] - sample["short_share"]) >= max(0.10, step)),
+        ("15 kelime ve üstü", f"%{round(m['long_share'] * 100)}", f"%{round(sample['long_share'] * 100)}",
+         abs(m["long_share"] - sample["long_share"]) >= max(0.15, step)),
+        ("En sık cümle sonu", f"{m['rhyme'] or '-'} %{round(m['rhyme_share'] * 100)}",
+         f"{sample['rhyme'] or '-'} %{round(sample['rhyme_share'] * 100)}",
+         m["rhyme_share"] - sample["rhyme_share"] >= max(0.15, step)),
+    ]
+    return rows
+
+
+def voice_lines(m, sample):
+    rows = voice_compare(m, sample)
+    out = ["Ses karşılaştırması (metin → yazarın örneği):"]
+    for label, mine, theirs, off in rows:
+        out.append(f"{'~' if off else '✓'} {label.ljust(20)}{mine}  ·  örnek: {theirs}")
+    if any(off for *_, off in rows):
+        out.append("  [~ satırlarında metin yazarın ritminden ayrılıyor: cümleleri onun ölçüsünde bağla ya da böl]")
+    return out
 
 
 # ---------------------------------------------------------------- input, saved texts and the genre guide
@@ -1293,6 +1335,8 @@ def main(argv=None):
     ap.add_argument("text", nargs="?", help="text file, - for standard input, or a name saved with --save")
     ap.add_argument("--before", help="earlier version to compare against (file or saved name)")
     ap.add_argument("--save", metavar="NAME", help="keep the text under this name for later commands")
+    ap.add_argument("--ses", metavar="SAMPLE",
+                    help="the writer's own text (file or saved name): compare sentence length and endings with it")
     ap.add_argument("--json", action="store_true", help="JSON output")
     ap.add_argument("--profile", action="store_true", help="print only the genre and sector guess")
     ap.add_argument("--guide", nargs="?", const="", metavar="GENRE_OR_SECTOR",
@@ -1316,16 +1360,19 @@ def main(argv=None):
     before_text = read(args.before) if args.before else None
     b = measure(before_text) if before_text is not None else None
     lock = fact_lock(before_text, text) if before_text is not None else None
+    voice = measure(read(args.ses)) if args.ses else None
     if args.json:
         out = {"after" if b else "measurement": m}
         if b:
             out["before"] = b
             out["fact_lock"] = lock
+        if voice:
+            out["voice"] = [{"label": l, "text": a, "sample": b_, "off": o} for l, a, b_, o in voice_compare(m, voice)]
         out["profile"] = profile
         out["alarms"] = [{"label": l, "value": v, "status": s} for l, v, s, _ in alarms(m)]
         print(json.dumps(out, ensure_ascii=False, indent=1))
     else:
-        print(report(m, b, profile, lock))
+        print(report(m, b, profile, lock, voice))
     if args.guide is not None:
         if args.guide:
             guides = [named_guide(args.guide)]
