@@ -299,6 +299,7 @@ Kalıpları ve kuralları beş ayrı damardan derledim:
 - **Dedektör tersine mühendisliği** — [GLTR](https://github.com/HendrikStrobelt/detecting-fake-text), [DetectGPT](https://arxiv.org/abs/2301.11305), GPTZero klonları ve açık kaynak slop dedektörlerinin ([unslop](https://github.com/theclaymethod/unslop), [SLOP_Detector](https://github.com/SicariusSicariiStuff/SLOP_Detector), [antislop-sampler](https://github.com/sam-paech/antislop-sampler)) kaynak kodundaki ölçüm eşikleri
 - **Türkçe topluluk gözlemleri** — Ekşi Sözlük'ün yapay zeka entry'si ve ChatGPT yalakalığı başlıkları, Marketing Türkiye'nin şablon cümle derlemesi, TÜBİTAK Bilim Genç'in insan/AI metin karşılaştırması
 - **Nicel araştırmalar** — [Kobak vd.](https://arxiv.org/abs/2406.07016), [Juzek & Ward](https://arxiv.org/abs/2412.11385) ve Türkçe BERT dedektör çalışması ([arXiv:2602.13504](https://arxiv.org/abs/2602.13504)): Kelime telleri eskiyor, yapısal teller kalıyor
+- **Kalkı ve çeviri kokusu** — `references/kalki.md`, "[Metinoskop](https://github.com/ayberkdt/metinoskop)" (Ayberk Demirkanat) skill'inden uyarlandı. CC BY 4.0 ile lisanslanmıştır, bu sürümde değişiklik yapılmıştır; ayrıntı [references/kaynaklar.md](references/kaynaklar.md) dosyasında
 
 ## English summary
 

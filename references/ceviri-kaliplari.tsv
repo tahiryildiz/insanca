@@ -4,10 +4,24 @@
 # Yeni kalıp eklerken örneği sen yaz: gerçek müşteri metni, kişi ya da kurum adı koyma; bu dosya açık kaynak.
 # Eklediğin her kalıp için tests/ altına bir yakalanan ve bir temiz örnek de koy, sonra python3 scripts/test_olcum.py çalıştır.
 peşinden gitmek (follow)	peşinden\s+gid|peşinden\s+git	Bu rapor geçen haftaki toplantının peşinden gidiyor.
--e dokunmak (touch on)	(?:[ae]|y[ae])\s+dokun(?:uyor|uyorlar|ur|urlar|an)\b	Üç bölüm de bu soruya dokunuyor.
+-e dokunmak (touch on)	(?<!diş)(?:[ae]|y[ae])\s+dokun(?:uyor|uyorlar|ur|urlar|an)\b	Üç bölüm de bu soruya dokunuyor.
 -den gelmek, kaynak anlamında (come from)	\w+n[dt][ae]n\s+gel(?:iyor|ir|di|miş|mektedir)\b	Bu rakam müşteri anketinden geliyor.
 açığı kapatmak (close the gap)	açı[ğk]\w*\s+kapat	Bu açığı kapatmak için yeni bir ekip kurduk.
 bunu kapatmak (cover this)	bunu\s+kapatmak\s+için	Bunu kapatmak için dışarıdan destek lazım.
 e-posta zinciri (email thread)	e-?posta\s+zincir	Ayrıntılar e-posta zincirinde duruyor.
 sizin düzeninizde/biçiminizde yazar (in your format)	(?:düzeniniz|biçiminiz|formatınız)(?:de|le|la|e|a)\s+yaz	Asistan notları okur, sizin biçiminizde yazar.
 model sağlayıcısı (jargon)	model\s+sağlayıcı|sağlayıcıya\s+bağlı	Maliyet model sağlayıcısına göre değişir.
+# Aşağıdakiler references/kalki.md'den (Metinoskop'tan uyarlandı, CC BY 4.0). Anlamı değiştiren kalkılar önce.
+-dığını önermek (suggest, anlam kalkısı)	(?:d|t)[ıiuü]ğ[ıiuü]n[ıiuü]\s+öner(?:mektedir|iyor|ir|di|miştir)	Bulgular bu yöntemin daha güvenli olduğunu önermektedir.
+-dığını tartışmak (argue, anlam kalkısı)	(?:d|t)[ıiuü]ğ[ıiuü]n[ıiuü]\s+tartış(?:maktadır|ıyor|ıyorlar|ır|tı|mıştır)	Yazarlar yeni kuralın işe yaradığını tartışıyor.
+olay yer aldı (take place, anlam kalkısı)	(?<!\w)(?:deney|toplantı|etkinlik|test|ölçüm|çalıştay|görüşme|sınav|tören)(?:ler|lar)?\s[^.!?\n]{0,50}?yer\s+al(?:dı|mıştır|mıştı|acak)	Deney geçen salı laboratuvarda yer aldı.
+aktüel değer (actual, anlam kalkısı)	aktüel\s+(?:değer|maliyet|tutar|veri|sonuç|rakam)	Aktüel maliyetler bütçenin üstünde kaldı.
+örnekleme oranı, Hz ile (sampling rate)	\d+(?:[.,]\d+)?\s*(?:k|m)?hz\w*\s+örnekleme\s+oran	Sensör 500 Hz örnekleme oranıyla çalıştı.
+X faktörü ile (by a factor of)	\d+\s+faktörü\s+ile	Yeni filtre gürültüyü 3 faktörü ile azalttı.
+iyileşme elde etmek (achieve)	(?<!\w)(?:iyileşme|artış|azalma|düşüş|gelişme)\w*\s+elde\s+edil	Hata oranında belirgin bir iyileşme elde edildi.
+artış deneyimlemek (experience)	(?<!\w)(?:artış|düşüş|azalma|hata|gecikme|kayıp|büyüme)\w*\s+deneyiml[ei]	Satışlar ilk çeyrekte bir düşüş deneyimledi.
+sorunu adreslemek (address)	(?<!\w)(?:problem|sorun|risk|soru|ihtiyac|ihtiyaç|endişe|eksik|açık)\w*\s+adresl[ei]	Yeni sürüm bu sorunları adresliyor.
+ölçülebilir şeye sahip olmak (have)	(?<!\w)(?:maliyet|etki|özellik|kapasite|performans|avantaj|dezavantaj)\w*\s+sahip(?:tir|ti|ler|)\b	Yöntem yüksek bir hesaplama maliyetine sahiptir.
+karar gerçekleştirmek, cevap sağlamak (perform, provide)	(?<!\w)karar\s+gerçekleştir|(?<!\w)(?:cevap|yanıt)\s+sağl[aı]	Ekip müşterilere hızlı cevap sağlıyor.
+risk sergilemek (exhibit)	(?<!\w)(?:risk|hassasiyet|duyarlılık)\w*\s+sergil[ei]	Bu yapı yüksek bir risk sergiliyor.
+davranışı yakalamak (capture)	(?<!\w)(?:davranış|eğilim|örüntü|ilişki|dinamik)\w*(?:\s+\w+){0,2}?\s+yakal(?:ar|ıyor|amaktadır|adı|amış)	Model kullanıcı davranışını iyi yakalıyor.

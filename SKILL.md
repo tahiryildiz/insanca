@@ -1,6 +1,6 @@
 ---
 name: insanca
-version: 1.17.0
+version: 1.18.0
 description: |
   Türkçe metinlerdeki yapay zeka yazım izlerini tespit edip doğal, akıcı,
   insan elinden çıkmış gibi okunan Türkçeye çevirir. Türkçe bir metni
@@ -181,7 +181,7 @@ Dosyalardaki "Sonra" örnekleri kalıbın nasıl kırılacağını gösterir. İ
 13. **"-maktadır" kafiyesi.** Bütün cümleler aynı ekle biter.
 14. **Metronomik ritim.** Bütün cümleler 15-20 kelime, bütün paragraflar aynı boy.
 15. **Kesik cümle yığını.** "Kurallar yıkıldı. Ezberler bozuldu."; Türkçede kısa cümleler çoğu zaman virgülle bağlanır.
-16. **Çeviri kokusu.** Gereksiz zamir, "bir" bolluğu, gereksiz "kendi", "günün sonunda", "goblen", "...'in dinamik dünyasında".
+16. **Çeviri kokusu.** Gereksiz zamir, "bir" bolluğu, gereksiz "kendi", "günün sonunda", "goblen", "...'in dinamik dünyasında". Kelime düzeyindeki kalkı ("iyileşme elde edildi", "sorunu adreslemek", "maliyete sahiptir") ve anlamı değiştiren kalkı ("bulgular önermektedir", "deney laboratuvarda yer aldı") için: `references/kalki.md`.
 17. **Bürokratik dolgu.** "kapsamında... doğrultusunda... noktasında" yığını; "söz konusu", "bahsi geçen".
 18. **Edilgen ve kişisiz anlatım.** "yapılması gerekmektedir", "değerlendirilmektedir"; fail belliyken "X tarafından".
 19. **Cümle başı bağlaç yığını.** Ayrıca, Bununla birlikte, Öte yandan, Dolayısıyla her cümlenin başında.
@@ -196,7 +196,7 @@ Dosyalardaki "Sonra" örnekleri kalıbın nasıl kırılacağını gösterir. İ
 50. **Refleks "ve".** "...dık ve sonra...", "...dı ve buna bağlı olarak..."; ulaç yerine bağlaç.
 51. **Kof yardımcı fiil.** gerçekleştirmek, sahip olmak, katkıda bulunmak, rol oynamak, "...de bulunmak", "ilk adım olarak".
 52. **Ad tamlaması zinciri.** Üç adı aşan isim yığını.
-53. **Kip seçimi.** Sistem tanımı ve değişmez kural "-yor"la değil geniş zamanla; okura dönük açıklama ise geniş zamanla değil (bkz. §56); sonradan öğrenilen olay "-di"yle değil "-miş"le.
+53. **Kip seçimi.** Sistem tanımı ve değişmez kural "-yor"la değil geniş zamanla; okura dönük açıklama ise geniş zamanla değil (bkz. §56); bitmiş, tek seferlik iş ("Bu çalışma üç veri kümesini inceler") geniş zamanla değil geçmişle; sonradan öğrenilen olay "-di"yle değil "-miş"le.
 54. **Teknik terim.** Zorla çeviri ("uç nokta"), iki karşılık birden (server/sunucu), okunuşa aykırı ek ("cache'dan").
 55. **Ürün ve arayüz kalıpları.** "Başlamaya hazır mısınız?", "bir üst seviyeye taşıyın", "WhatsApp'ta gönder".
 56. **Kof geniş zaman.** "Pro'da ücretsiz olur", "çalışır, ölçer, verir" dizisi; okuru özne yap, işin fiilini kullan ("Pro'da ücretsiz kullanabilirsin").
@@ -320,7 +320,7 @@ Bunları görünce metne dokunmamaya meyilli ol; gerçek bir insanın yazdığı
 
 ## Süreç ve Çıktı
 
-1. Metni dikkatle oku. Türünü, alanını ve yapacağın işi belirle (bkz. Çalışma biçimi, Sicil Ayarı); Python varsa `scripts/olcum.py` ile ilk ölçümü al (bkz. Sayısal Denetim). Sonra Kalıp Dizini'ne göre her kalıp örneğini tespit et. Dosya okuma: Şiir, anlatı, teknik şartname, hukuki, haber ya da pazarlama metninde `references/turler.md` dosyasındaki türün bölümünü oku (betiğin `--guide` çıktısı bunu verir). Metin belirli bir alanın okuruna gidiyorsa (banka, hastane, okul, belediye, ilan, ürün sayfası) `references/alanlar.md`, teknik ya da iş metninde terim kararı vereceksen `references/jargon.md` dosyasını aç. İşaretlediğin her kalıbın dosyasını aç (dizin hangi dosya olduğunu söyler). Yeniden ya da sıfırdan yazıyorsan `references/akis-kurallari.md` dosyasını oku. Her durumda `references/kaliplar/yapi.md` (§47 yapı nakli) ve `references/kaliplar/dedektor.md` (§45 aşırı düzeltme) dosyalarını oku: 3. ve 5. adımdaki öz denetim bunlara dayanır. Teknik, ürün ya da arayüz metninde (şirketin kendi ürününü anlatan blog yazısı dahil) ya da §32, §54 veya §55 işaretlendiyse `references/yazim-ve-terim.md` dosyasını da aç. `references/deyimler.md` yalnız deyim kullanacaksan; `references/tam-ornek.md` ve `references/kaynaklar.md` isteğe bağlı.
+1. Metni dikkatle oku. Türünü, alanını ve yapacağın işi belirle (bkz. Çalışma biçimi, Sicil Ayarı); Python varsa `scripts/olcum.py` ile ilk ölçümü al (bkz. Sayısal Denetim). Sonra Kalıp Dizini'ne göre her kalıp örneğini tespit et. Dosya okuma: Şiir, anlatı, teknik şartname, hukuki, haber ya da pazarlama metninde `references/turler.md` dosyasındaki türün bölümünü oku (betiğin `--guide` çıktısı bunu verir). Metin belirli bir alanın okuruna gidiyorsa (banka, hastane, okul, belediye, ilan, ürün sayfası) `references/alanlar.md`, teknik ya da iş metninde terim kararı vereceksen `references/jargon.md` dosyasını aç. 4. adımdaki çeviri testinden önce, ya da §16 veya §56 işaretlendiyse, `references/kalki.md` dosyasını oku. İşaretlediğin her kalıbın dosyasını aç (dizin hangi dosya olduğunu söyler). Yeniden ya da sıfırdan yazıyorsan `references/akis-kurallari.md` dosyasını oku. Her durumda `references/kaliplar/yapi.md` (§47 yapı nakli) ve `references/kaliplar/dedektor.md` (§45 aşırı düzeltme) dosyalarını oku: 3. ve 5. adımdaki öz denetim bunlara dayanır. Teknik, ürün ya da arayüz metninde (şirketin kendi ürününü anlatan blog yazısı dahil) ya da §32, §54 veya §55 işaretlendiyse `references/yazim-ve-terim.md` dosyasını da aç. `references/deyimler.md` yalnız deyim kullanacaksan; `references/tam-ornek.md` ve `references/kaynaklar.md` isteğe bağlı.
 2. Bir **taslak yeniden yazım** çıkar. Şunları kontrol et:
    - Sesli okununca doğal akıyor mu, cümle uzunlukları değişiyor mu?
    - Kısa cümleler noktayla art arda mı dizilmiş? Türkçede kısa cümleler çoğu zaman virgülle bağlanır (bkz. §15); vurgu için ayrık bırakılan tek tük kısa cümle dışındakileri bağla.
@@ -336,6 +336,9 @@ Bunları görünce metne dokunmamaya meyilli ol; gerçek bir insanın yazdığı
    - Öznesi kaybolmuş ulaçlar: "Riskler sözleşmeyi okurken yakalansın" (sözleşmeyi kim okuyor?).
    - Okura açıklanmamış jargon: Gem, model sağlayıcısı (bkz. `references/jargon.md`).
    - Yarım kalmış başlıklar ve tablo hücreleri.
+   - Kalkı birleşimleri: "iyileşme elde edildi", "sorunu adreslemek", "maliyete sahiptir", "artış deneyimlemek". Tek kelimeyi yasaklama, birleşime bak (bkz. `references/kalki.md`, Üç sınıf).
+   - Anlamı değiştiren kalkılar: "bulgular ... önermektedir" (suggest), "... olduğunu tartışıyor" (argue), "deney ... yer aldı" (take place). Bunlar anlam hatası; hafif dokunuşta da düzelt.
+   Emin olmadığın cümlede iki araç kullan: Cümleyi kafanda İngilizceye çevir, iskelet bire bir çıkıyorsa kalkı ihtimali yüksek (geri çeviri testi). Düzeltirken yapısı farklı iki seçenek kur ve kaynağın anlamını en iyi koruyanı seç; eş anlamlı kelime koymak düzeltme sayılmıyor. Yeni kurduğun birleşim de doğal olsun ("hata oranı iyileşti" değil "azaldı") ve iddiayı güçlendirmesin ("ilişkili" → "etkiliyor" yasak).
    Betiğin "Çeviri kalıbı" satırı bu listenin birkaç örneğini tanıyor; güvenlik ağı olarak bak, testin yerine koyma. Testte betiğin bilmediği yeni bir kalıp bulursan `references/ceviri-kaliplari.tsv` dosyasına ekle; örnek sütununa müşteri metnini değil, aynı kalıbı taşıyan kendi yazdığın genel bir cümleyi koy, çünkü dosya açık kaynak. Teslimde bu testte değiştirdiğin cümleleri önce ve sonra halleriyle listele. Liste boşsa neden boş olduğunu tek cümleyle yaz.
 5. Bunları gideren, içinde konuşma çizgisi dışında hiç uzun/orta tire bulunmayan (bkz. §22) bir **nihai yeniden yazım** üret. Çeviri testinde düzelttiğin cümleleri koru; nihaide yeni yazdığın ya da değiştirdiğin her cümleyi de aynı testten geçir. Taslakta fark ettiğin ritim sorununu nihaide çöz; değişim katsayısı 0,35'in altındaysa metin bitmemiştir. Eklediğin her söylem parçacığını, devrik cümleyi ve bağlacı silme testinden geçir: Çıkarınca anlamdan ya da tondan bir şey eksilmiyorsa çıkar. Aşırı düzeltmeye kaçma (bkz. §45): bir iki pürüz yeter.
 

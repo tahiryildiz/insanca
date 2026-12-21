@@ -119,6 +119,8 @@ Bu dosya SKILL.md'deki Kalıp Dizini'nin ayrıntısıdır. Kalıp numaraları SK
 
 **Dikkat edilecek ifadeler:** hadi başlayalım, işte bu kadar, bu harika çünkü..., kendinize şu soruyu sorun, unutmayın:, daha fazlası için, işte size..., bir düşünün, ve evet, doğru duydunuz, karmaşık bir goblen, ...'in dinamik dünyasında, günün sonunda, çünkü günün sonunda, oyun değiştirici, konfor alanından çık, bir sonraki seviyeye taşı
 
+Kelime düzeyindeki kalkılar (İngilizce çekirdeklerin tek karşılığa çökmesi), anlamı değiştiren kalkılar, geri çeviri testi ve iki yapısal alternatif kurma yöntemi ayrı dosyada: `references/kalki.md`.
+
 **Sorun:** Metin İngilizce düşünülüp Türkçeye çevrilmiş gibi okunur. Belirtileri:
 - **Gereksiz zamirler.** Türkçe zamir düşüren bir dildir; "Siz de kendi hikayenizi siz yazabilirsiniz" değil, "Kendi hikayeni kendin yazarsın." Her cümlede "siz", "ben", "o" varsa çeviri kokar.
 - **"Bir" bolluğu.** İngilizce "a/an"in kalıntısı: "harika bir deneyim sunan bir platform" yerine "iyi çalışan bir platform" ya da hiç "bir"siz kurulum.

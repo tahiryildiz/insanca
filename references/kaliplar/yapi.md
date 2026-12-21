@@ -98,6 +98,8 @@ Bu dosya SKILL.md'deki Kalıp Dizini'nin ayrıntısıdır. Kalıp numaraları SK
 
 **Sınır:** Geniş zamanın yeri (a)'daki gibi sistem tanımı ve değişmez kural. Okura ne yapabileceğini, ne alacağını, neyle karşılaşacağını anlatan cümlede geniş zamana kaçma; orada §56 geçerli. "Redis veriyi bellekte tutar" doğru, "Pro'da ücretsiz olur" kof.
 
+(c) Üçüncü kayma: Bitmiş, tek seferlik bir işi geniş zamanla anlatmak onu genel bir özellik gibi gösteriyor. "Bu çalışma üç veri kümesini inceler, ardından modelleri karşılaştırır" bir kullanım kılavuzu gibi okunuyor; iş yapıldıysa "Çalışmada üç veri kümesi incelendi, ardından modeller karşılaştırıldı." Karar için kılavuz testi ve bitmiş iş testi, geniş zamanın korunduğu durumlar (algoritma davranışı, bilimsel genelleme, prosedür, normatif kural, yinelenen takvim, belge göndermesi): `references/kalki.md`, Geniş zamanın sınırı.
+
 **Önce:**
 > Redis veriyi bellekte tutuyor ve diske arada bir yazıyor. Gece 03.00'te bellek sızıntısı oldu ve servis kapandı. Sabah log'lara bakınca fark ettik.
 
@@ -137,7 +139,7 @@ Bu dosya SKILL.md'deki Kalıp Dizini'nin ayrıntısıdır. Kalıp numaraları SK
 
 **Çare:** İki hamle yap. Okur cümlenin öznesi olabiliyorsa onu özne yap (sen ya da siz). Boş "olmak"ın yerine işin kendi fiilini koy: kullanmak, açmak, indirmek, ödemek. Kip olarak "-abilirsin", "-yor" ya da geçmiş zamanı seç. İddianın gücünü de koru. "Ücretsiz olur" bir olanak bildiriyor, "kullanabilirsin" de öyle. "Kullanıyorsun" ise olanağı olguya çeviriyor.
 
-**Dokunma:** Sistem tanımına ve değişmez kurala dokunma (§53: "Redis veriyi bellekte tutar"). Atasözü ve deyim, şartnamedeki gereklilik kipi ve akademik genelleme de kalsın. Hata geniş zamanın kendisi değil, okura dönük açıklamada kof kalması. `scripts/olcum.py` geniş zamanla biten cümlelerin payını ve "olur" sayısını ayrıca raporluyor.
+**Dokunma:** Sistem tanımına ve değişmez kurala dokunma (§53: "Redis veriyi bellekte tutar"). Atasözü ve deyim, şartnamedeki gereklilik kipi ve akademik genelleme de kalsın. Bilimsel ilişki ("Sıcaklık arttıkça direnç artar"), tekrar kullanılan prosedür ("Bakımdan önce şalter kapatılır"), yinelenen takvim ("Başvurular her yıl 15 Ekim'de kapanır") ve belge göndermesi ("Bölüm 3 yöntemi tanımlar") de geniş zamanla doğru; tam liste `references/kalki.md` dosyasında. Hata geniş zamanın kendisi değil, okura dönük açıklamada kof kalması. `scripts/olcum.py` geniş zamanla biten cümlelerin payını ve "olur" sayısını ayrıca raporluyor.
 
 **Önce:**
 > Pro planda bu özellik ücretsiz olur. Uygulama iPhone ve iPad'de çalışır, verileri iCloud ile eşitler. Kurulum birkaç dakika sürer, kredi kartı da gerekmez.
