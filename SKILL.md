@@ -1,6 +1,6 @@
 ---
 name: insanca
-version: 1.18.0
+version: 1.19.0
 description: |
   Türkçe metinlerdeki yapay zeka yazım izlerini tespit edip doğal, akıcı,
   insan elinden çıkmış gibi okunan Türkçeye çevirir. Türkçe bir metni
@@ -50,6 +50,12 @@ Taslak → denetim → final döngüsü ve teslim edilecek çıktı aşağıda S
 
 Kullanıcı işi söylemediyse metin türünün varsayılanını uygula (Sicil Ayarı tablosundaki son sütun). Hangi işi yaptığını teslimin başında tek satırla söyle; kullanıcı başkasını isterse ikinci turda değiştirirsin.
 
+**Metin türü sorusu.** Türü ancak gerektiğinde sor:
+- **Sor:** Sıfırdan yazım istendiğinde ve kullanıcı türü söylemediyse, ya da verilen metnin türü metinden ve betiğin tahmininden çıkmıyorsa. Seçenekli soru aracın varsa (Claude Code'da AskUserQuestion) onu kullan. Soru: "Nasıl bir metin?" Seçenekler: "Landing page ya da ürün sayfası", "Sosyal medya gönderisi", "E-posta", "Sunum". Blog, kurumsal, akademik, anlatı ve öbür türler "Diğer"e yazılıyor. Araç yoksa aynı soruyu tek satırla yaz ve seçenekleri say.
+- **Sorma:** Kullanıcı türü söylediyse ya da tür metinden belliyse. O zaman tahminini işe başlarken tek satırla söyle ("Metin türü: landing page") ve devam et; kullanıcı yanlışsa düzeltir.
+
+Seçilen türün modülü varsa işe başlamadan oku: `references/moduller/landing-page.md`, `sosyal-medya.md`, `e-posta.md`, `sunum.md`. Modül o türde yapay zekanın bıraktığı izleri, Türkçede doğal kuruluşu ve dokunulmazları veriyor. Hangi açının satacağı, teklifin ya da dizinin nasıl kurulacağı modüllerin işi değil; insanca metnin doğal okunmasıyla ilgileniyor.
+
 **Temel ilke:** Kelime telleri bir yıl içinde eskir ("delve" nasıl damgalanıp terk edildiyse "kapsamlı" da damgalanır ve terk edilir); yapısal teller kalıcıdır. Bu yüzden tek tek kelimeleri değiştirmekle yetinme; ritmi, kurguyu ve mantık akışını da onar. Uzun tireyi noktalı virgülle değiştirip aynı iki vuruşlu cümle kalıbını korumak teli gizlemez, taşır.
 
 
@@ -84,6 +90,7 @@ Ses örneği yoksa metnin sicilini belirle ve doz ayarını ona göre yap. Örne
 | Teknik şartname | "-malıdır / -ecektir" gereklilik kipidir, dokunma; aynı ekle biten maddeler iz sayılmaz | Yok | Yok | Madde numarası; her madde tek, sınanabilir gereklilik | Hafif dokunuş |
 | Akademik, resmi | Doğal sicil, ama her cümlede değil; geniş zamanla nöbetleşe | Yok | Yalnız "ise", "nitekim", "dolayısıyla" | Araştırma sorusu ya da olgusal çerçeve | Hafif dokunuş |
 | Hukuki | Doğal sicil; terim ve kalıp ("işbu") kalır | Yok | Yok | Madde yapısı değişmez | Tespit ya da hafif dokunuş; değişikliği uygulamadan önce sor |
+| Reklam, slogan, kampanya adı | Hiç | Serbest | Serbest | Fiilsiz, geniş zamanlı ve her kelimesi büyük başlık meşru; kelime oyunu, kafiye, konuşma dili insan imzası | Tespit ya da hafif dokunuş (bkz. `references/moduller/landing-page.md`, Reklam metni) |
 | Anlatı, anı, hikaye | Hiç | Ritme ve sese göre (kural 11, 18) | Serbest | Atmosfer, ayrıntı, iç ses; satır başı konuşma çizgisi kalır | Hafif dokunuş ya da yeniden yazım (yazarın sesi güçlüyse hafif) |
 | Şiir | Yazarın tercihi | Yazarın tercihi | Yazarın tercihi | Dize kırılması, kıta, uyak, ölçü ve noktalama şiirin kendisidir | Tespit; yeniden yazım yalnız istenirse |
 
@@ -205,7 +212,7 @@ Dosyalardaki "Sonra" örnekleri kalıbın nasıl kırılacağını gösterir. İ
 22. **Uzun tire.** Nihai metinde —, – ve -- sıfır; kesin kural. Tek istisna anlatıda satır başı konuşma çizgisi: TDK işaretidir, kalır.
 23. **Kalın vurgu bolluğu.**
 24. **Gereksiz maddeleme.** Kalın etiket + iki nokta listeleri, akıl yürütmenin maddelere bölünmesi.
-25. **Başlıkta her kelime büyük.** "Yükselişi Ve Geleceği".
+25. **Başlıkta bağlaç ve edatın büyük yazılması.** "Yükselişi Ve Geleceği", "Herkes İçin". Her kelimesi büyük başlığın kendisi iz değil (TDK izin veriyor, reklam ve sunumda yerleşik); iz büyütülmüş bağlaç ve aynı metinde biçim karışıklığı.
 26. **Emoji.** Başlık ve madde süsü.
 27. **Retorik soru-cevap.** "Peki bu ne anlama geliyor? Cevap basit:".
 28. **Anons cümleleri.** "Gelin birlikte inceleyelim", "derinlemesine dalalım".
@@ -320,7 +327,7 @@ Bunları görünce metne dokunmamaya meyilli ol; gerçek bir insanın yazdığı
 
 ## Süreç ve Çıktı
 
-1. Metni dikkatle oku. Türünü, alanını ve yapacağın işi belirle (bkz. Çalışma biçimi, Sicil Ayarı); Python varsa `scripts/olcum.py` ile ilk ölçümü al (bkz. Sayısal Denetim). Sonra Kalıp Dizini'ne göre her kalıp örneğini tespit et. Dosya okuma: Şiir, anlatı, teknik şartname, hukuki, haber ya da pazarlama metninde `references/turler.md` dosyasındaki türün bölümünü oku (betiğin `--guide` çıktısı bunu verir). Metin belirli bir alanın okuruna gidiyorsa (banka, hastane, okul, belediye, ilan, ürün sayfası) `references/alanlar.md`, teknik ya da iş metninde terim kararı vereceksen `references/jargon.md` dosyasını aç. 4. adımdaki çeviri testinden önce, ya da §16 veya §56 işaretlendiyse, `references/kalki.md` dosyasını oku. İşaretlediğin her kalıbın dosyasını aç (dizin hangi dosya olduğunu söyler). Yeniden ya da sıfırdan yazıyorsan `references/akis-kurallari.md` dosyasını oku. Her durumda `references/kaliplar/yapi.md` (§47 yapı nakli) ve `references/kaliplar/dedektor.md` (§45 aşırı düzeltme) dosyalarını oku: 3. ve 5. adımdaki öz denetim bunlara dayanır. Teknik, ürün ya da arayüz metninde (şirketin kendi ürününü anlatan blog yazısı dahil) ya da §32, §54 veya §55 işaretlendiyse `references/yazim-ve-terim.md` dosyasını da aç. `references/deyimler.md` yalnız deyim kullanacaksan; `references/tam-ornek.md` ve `references/kaynaklar.md` isteğe bağlı.
+1. Metni dikkatle oku. Türünü, alanını ve yapacağın işi belirle (bkz. Çalışma biçimi, Sicil Ayarı); tür belirsizse ya da sıfırdan yazıyorsan ve tür söylenmediyse metin türü sorusunu sor, türün modülü varsa (`references/moduller/`) oku. Python varsa `scripts/olcum.py` ile ilk ölçümü al (bkz. Sayısal Denetim). Sonra Kalıp Dizini'ne göre her kalıp örneğini tespit et. Dosya okuma: Şiir, anlatı, teknik şartname, hukuki, haber ya da pazarlama metninde `references/turler.md` dosyasındaki türün bölümünü oku (betiğin `--guide` çıktısı bunu verir). Metin belirli bir alanın okuruna gidiyorsa (banka, hastane, okul, belediye, ilan, ürün sayfası) `references/alanlar.md`, teknik ya da iş metninde terim kararı vereceksen `references/jargon.md` dosyasını aç. 4. adımdaki çeviri testinden önce, ya da §16 veya §56 işaretlendiyse, `references/kalki.md` dosyasını oku. İşaretlediğin her kalıbın dosyasını aç (dizin hangi dosya olduğunu söyler). Yeniden ya da sıfırdan yazıyorsan `references/akis-kurallari.md` dosyasını oku. Her durumda `references/kaliplar/yapi.md` (§47 yapı nakli) ve `references/kaliplar/dedektor.md` (§45 aşırı düzeltme) dosyalarını oku: 3. ve 5. adımdaki öz denetim bunlara dayanır. Teknik, ürün ya da arayüz metninde (şirketin kendi ürününü anlatan blog yazısı dahil) ya da §32, §54 veya §55 işaretlendiyse `references/yazim-ve-terim.md` dosyasını da aç. `references/deyimler.md` yalnız deyim kullanacaksan; `references/tam-ornek.md` ve `references/kaynaklar.md` isteğe bağlı.
 2. Bir **taslak yeniden yazım** çıkar. Şunları kontrol et:
    - Sesli okununca doğal akıyor mu, cümle uzunlukları değişiyor mu?
    - Kısa cümleler noktayla art arda mı dizilmiş? Türkçede kısa cümleler çoğu zaman virgülle bağlanır (bkz. §15); vurgu için ayrık bırakılan tek tük kısa cümle dışındakileri bağla.

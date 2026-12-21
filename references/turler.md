@@ -73,6 +73,8 @@ Her metin türünün kendi doğru dili var. Şiirde dize kırılması yazarın k
 
 **Yazım dili:** İlk cümle amacı söyler. İstenen eylem ve son tarih tek ve açık bir cümlede durur. Sicil kurumun sicilidir. Ekip içi yazışmada "Merhaba" ve "deadline" doğaldır, müşteriye giden yazıda "Sayın" ve "son tarih" tercih edilir (bkz. `jargon.md`). Deyim ve devrik cümle kullanma.
 
+**Modül:** E-posta için ayrıntılı rehber (şablon çevirileri, konu satırı, soğuk e-posta, hatırlatma): `references/moduller/e-posta.md`.
+
 ## Teknik şartname dili
 
 **Tanıma:** Numaralı maddeler, "-malıdır, -melidir, -ecektir" gereklilik kipi, ölçü birimleri, "en az, en fazla", sistem ve modül adları.
@@ -133,6 +135,8 @@ Her metin türünün kendi doğru dili var. Şiirde dize kırılması yazarın k
 
 **Yazım dili:** Satış çağrısı bu türde meşrudur, çıkarma. Ama boş sıfatların yerine ürünün gerçek bir özelliğini koy. Özellik metinde yoksa uydurma, yer tutucu bırak.
 
+**Modül:** Landing page, ürün sayfası ve fiyat sayfası için bölüm bölüm izler, rakip testi ve sen/siz kararı: `references/moduller/landing-page.md`.
+
 ## Sosyal medya dili
 
 **Tanıma:** LinkedIn, X, Instagram gönderisi. Emoji, etiket, takipçiye soru ("Peki siz?"), kısa paragraflar.
@@ -142,3 +146,17 @@ Her metin türünün kendi doğru dili var. Şiirde dize kırılması yazarın k
 **Yapay zeka izi:** "Heyecan verici bir duyurumuz var!", soru sorup kendi cevaplama (§27), "X değil, Y" (§9), slogan kapanış ve her gönderinin aynı soruyla bitmesi (§30).
 
 **Yazım dili:** Kısa, kişisel, tek fikir. Kitle karmaşıksa ekip jargonunu Türkçeleştir (bkz. `jargon.md`).
+
+**Modül:** Platformların kesme noktası, ilk satır ve kapanış için: `references/moduller/sosyal-medya.md`.
+
+## Sunum dili
+
+**Tanıma:** Slayt başlıkları, kısa maddeler, tablo hücreleri, konuşmacı notu; çoğu satır noktasız ve yüklemsiz.
+
+**Dokunma:** Sayılar, tarihler, kişi ve kurum adları, grafik değerleri, kaynak notları, kurumun kendi terimleri.
+
+**Yapay zeka izi:** Çeviri fiilleri ("peşinden gidiyor", "dokunuyor"), her kelimesi büyük başlıkta bağlaç ve edatın da büyük yazılması (§25), öznesi belirsiz madde, açıklanmamış jargon. Her kelimesi büyük başlık, etiket başlık, gündem slaytı ve kurum sunumunda isim öbeği madde iz değil.
+
+**Yazım dili:** Mesaj taşıyan başlık iyi bir seçenek. Maddeler tutarlı biçimde. Konuşmacı notu konuşma dili. Çeviri testi her satıra, hücreye ve nota uygulanır.
+
+**Modül:** `references/moduller/sunum.md`.

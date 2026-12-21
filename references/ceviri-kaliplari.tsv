@@ -21,7 +21,15 @@ X faktörü ile (by a factor of)	\d+\s+faktörü\s+ile	Yeni filtre gürültüyü
 iyileşme elde etmek (achieve)	(?<!\w)(?:iyileşme|artış|azalma|düşüş|gelişme)\w*\s+elde\s+edil	Hata oranında belirgin bir iyileşme elde edildi.
 artış deneyimlemek (experience)	(?<!\w)(?:artış|düşüş|azalma|hata|gecikme|kayıp|büyüme)\w*\s+deneyiml[ei]	Satışlar ilk çeyrekte bir düşüş deneyimledi.
 sorunu adreslemek (address)	(?<!\w)(?:problem|sorun|risk|soru|ihtiyac|ihtiyaç|endişe|eksik|açık)\w*\s+adresl[ei]	Yeni sürüm bu sorunları adresliyor.
-ölçülebilir şeye sahip olmak (have)	(?<!\w)(?:maliyet|etki|özellik|kapasite|performans|avantaj|dezavantaj)\w*\s+sahip(?:tir|ti|ler|)\b	Yöntem yüksek bir hesaplama maliyetine sahiptir.
+ölçülebilir şeye sahip olmak (have)	(?<!\w)(?:maliyet|etki|özelli[kğ]|kapasite|performans|avantaj|dezavantaj)\w*\s+sahip(?:tir|ti|ler|)\b	Yöntem yüksek bir hesaplama maliyetine sahiptir.
 karar gerçekleştirmek, cevap sağlamak (perform, provide)	(?<!\w)karar\s+gerçekleştir|(?<!\w)(?:cevap|yanıt)\s+sağl[aı]	Ekip müşterilere hızlı cevap sağlıyor.
 risk sergilemek (exhibit)	(?<!\w)(?:risk|hassasiyet|duyarlılık)\w*\s+sergil[ei]	Bu yapı yüksek bir risk sergiliyor.
 davranışı yakalamak (capture)	(?<!\w)(?:davranış|eğilim|örüntü|ilişki|dinamik)\w*(?:\s+\w+){0,2}?\s+yakal(?:ar|ıyor|amaktadır|adı|amış)	Model kullanıcı davranışını iyi yakalıyor.
+# Pazarlama ve ürün metni şablonları (references/moduller/landing-page.md, e-posta.md; §55)
+tarafından güvenilen (trusted by)	tarafından\s+güvenil|\d[\d.]*\s*\+\s*(?:müşteri|ekip|şirket|kullanıcı|firma)\w*\s+güvendiği	500'den fazla ekip tarafından güvenilen platform.
+bir tık uzağınızda (one click away)	bir\s+tık\s+uza|dokunuş\w*\s+kadar\s+uza	Yeni müşterileriniz bir tık uzağınızda.
+gücün kilidini açmak (unlock)	(?<!\w)(?:güc|gücün|potansiyel|özelli[kğ]|fırsat|verimlilik|ürün|avantaj|ayrıcalı[kğ])\w*\s+kilidini\s+aç	Verilerinizin gücünün kilidini açın.
+süperşarj etmek (supercharge)	süper\s?şarj	İş akışınızı süperşarj edin.
+bir üst seviyeye taşımak (take to the next level)	üst\s+seviyeye(?:\s+\S+){0,2}?\s+taşı	Ekibinizi bir üst seviyeye taşıyın.
+binlerce mutlu müşteri (join thousands of happy customers)	(?:binlerce|yüzlerce)\s+mutlu	Binlerce mutlu müşterimize katılın.
+başlamaya hazır mısınız (ready to get started)	başlamaya\s+hazır\s+mısın	Başlamaya hazır mısınız?

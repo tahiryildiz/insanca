@@ -94,8 +94,16 @@ Kısaltmanın ekibin ağzında başka okunduğu durumlar olur (API'yi "ey-pi-ay"
 | Send via WhatsApp / Share on X | WhatsApp'ta gönder / X üzerinde paylaş | WhatsApp'tan gönder / X'te paylaş |
 | See who opened and edited | Kim açtı, kim düzenledi gör | Kimin açıp düzenlediğini gör |
 | Let's dive in! | Hadi başlayalım! / Haydi dalalım! | (Sil, içerikle başla) |
+| Cancel anytime | Herhangi bir zamanda iptal edilebilir | İstediğin zaman iptal et / İstediğiniz zaman iptal edebilirsiniz |
+| No commitment | Bağlılık gerekmez | Taahhüt yok. |
+| Try X free for N days | N gün boyunca ücretsiz olarak deneyin | N gün ücretsiz dene / N ay ücretsiz kullan |
+| Join millions of X | Milyonlarca X'e katılın | 500 milyonun üzerinde öğrenciye katıl (somut sayı varsa) ya da katılmayı at |
+| Unlimited X | Limitsiz X | Sınırsız X (hakkı) |
+| 500+ teams | 500+ ekip | 500'den fazla ekip |
+| Trusted by N | N tarafından güvenilen | N işletme bize güveniyor / N kişinin tercih ettiği |
+| Meet the new X | Yeni X ile tanışın | Karşınızda yeni X / Yepyeni X |
 
-Buton ve başlık metninde kalıp daha çok batar: Okur aynı ekranı her gün görür. Hal ekine ayrıca bak; "-ta gönder", "üzerinde paylaş" gibi İngilizce edat kopyaları en sık kaçan tel.
+Çoğu karşılık Apple, Spotify, Google, Duolingo, Uber gibi markaların Türkçe sayfalarında doğrulandı (bkz. `references/kaynaklar.md`). Buton ve başlık metninde kalıp daha çok batar: Okur aynı ekranı her gün görür. Hal ekine ayrıca bak; "-ta gönder", "üzerinde paylaş" gibi İngilizce edat kopyaları en sık kaçan tel.
 
 ## Kaynak
 

@@ -32,6 +32,10 @@ import olcum  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 PRIVATE = os.environ.get("INSANCA_OZEL_TESTLER") or os.path.join(os.path.expanduser("~"), ".claude", "insanca-ozel", "testler")
+# Private corpus of real Turkish campaign copy (never published). Pre-2023 items are treated as human-written:
+# a calque pattern that fires on more than KORPUS_LIMIT of them is too broad, and any suffix-harmony hit is a bug.
+KORPUS = os.environ.get("INSANCA_OZEL_KORPUS") or os.path.join(os.path.expanduser("~"), ".claude", "insanca-ozel", "korpus")
+KORPUS_LIMIT = 3
 
 
 def check(case):
@@ -76,6 +80,29 @@ def tsv_cases():
             for label, _, ex in olcum.load_translation_patterns() if ex]
 
 
+def korpus_guard():
+    """Fire every calque pattern and the suffix check on pre-2023 human corpus items. Returns (rows, failures)."""
+    import csv
+    import re
+    rows = []
+    for f in sorted(glob.glob(os.path.join(KORPUS, "*.tsv"))):
+        with open(f, encoding="utf-8") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                year = re.search(r"(19|20)\d\d", r.get("yıl") or "")
+                if year and int(year.group(0)) <= 2022 and (r.get("metin") or "").strip():
+                    rows.append(r)
+    failures = []
+    for label, rx, _ in olcum.load_translation_patterns():
+        hits = [r for r in rows if rx.search(olcum.tr_lower(r["metin"]))]
+        if len(hits) > KORPUS_LIMIT:
+            failures.append(f"çeviri kalıbı \"{label}\" {len(hits)} insan metnine takılıyor (sınır {KORPUS_LIMIT}): "
+                            + "; ".join(h["metin"][:50] for h in hits[:3]))
+    suffix = [r for r in rows if olcum.suffix_errors(r["metin"])]
+    for r in suffix:
+        failures.append(f"ek uyumu insan metnine takılıyor: {r['metin'][:60]} ({olcum.suffix_errors(r['metin'])[0]})")
+    return rows, failures
+
+
 def load(path):
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
@@ -108,6 +135,11 @@ def main():
                 failed += 1
                 print(f"  ✗ [{where}] {case['tur']}: {label}\n      {detail}")
     note = f" · özel vakalar: {len(private_files)} dosya" if private_files else " · özel vaka klasörü yok"
+    korpus_rows, korpus_failures = korpus_guard()
+    for line in korpus_failures:
+        failed += 1
+        print(f"  ✗ [korpus] {line}")
+    note += f" · korpus: {len(korpus_rows)} insan metni (2022 ve öncesi)" if korpus_rows else " · korpus yok"
     print(f"\n{passed} geçti, {failed} kaldı, {reported} yalnız raporlandı{note}")
     sys.exit(1 if failed else 0)
 

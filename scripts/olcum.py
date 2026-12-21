@@ -136,7 +136,7 @@ MAIL_CLICHES = [
     ("umarım bu e-posta sizi iyi bulur", r"umarım bu (e-?posta|mesaj|ileti)\w* sizi iyi bul"),
     ("iletişime geçmekten çekinmeyin", r"iletişime geçmekten çekinmeyin|çekinmeden (benimle |bizimle )?iletişime geç"),
     ("…ile ilgili olarak iletişime geçmek istedim", r"ilgili olarak (sizinle )?iletişime geçmek ist"),
-    ("ekte … bulabilirsiniz", r"ekte[^.!?\n]{0,80}bulabilirsiniz"),
+    # "ekte ... bulabilirsiniz" removed: common in human Turkish email (2006-2017 list archive), not a template tell
     ("herhangi bir sorunuz olursa", r"herhangi bir (soru|sorunuz)[^.!?\n]{0,20}(olursa|olması durumunda)"),
     ("bu e-postayı … amacıyla yazıyorum", r"bu (e-?postayı|mesajı)[^.!?\n]{0,60}(amacıyla|için) (yazıyorum|kaleme aldım)"),
 ]
@@ -319,8 +319,9 @@ def translation_hits(text):
     hits = []
     for label, rx in TRANSLATION_RES:
         for m in rx.finditer(lower):
-            start = lower.rfind(" ", 0, max(0, m.start() - 1)) + 1
-            hits.append(f"{label}: \"{lower[start:m.end() + 12].strip()}\"")
+            start = max(lower.rfind(" ", 0, max(0, m.start() - 1)), lower.rfind("\n", 0, m.start())) + 1
+            snippet = re.sub(r"\s+", " ", lower[start:m.end() + 12]).strip()  # one report line per hit
+            hits.append(f"{label}: \"{snippet}\"")
     for sentence in parse(text)["units"]:
         s = tr_lower(sentence)
         if TEACH_RE.search(s) and TEACH_TARGET_RE.search(s):
@@ -668,13 +669,15 @@ def measure(text):
     colons = len(re.findall(r"(?<!\d):(?!\d)", plain))
     labeled_colons = len(LABEL_PATTERN.findall(lower))
     exclamations = plain.count("!")
+    stacked_exclamations = len(re.findall(r"!\s*!", plain))  # 0 in 893 pre-2023 human campaign items
     ellipses = len(re.findall(r"\.\.\.|…", plain))
     questions = plain.count("?")
 
     # word counts
     asil = len(re.findall(r"(?<!\w)asıl(?!\w)", lower))
     degil = len(re.findall(r"(?<!\w)değil", lower))
-    not_only = len(re.findall(r"(sadece|yalnızca|yalnız)\b[^.!?]{0,80}?değil", lower))
+    # at least one word between "sadece" and "değil": "yalnız değilsin" (you are not alone) is not "not only"
+    not_only = len(re.findall(r"(?<!\w)(sadece|yalnızca|yalnız)\s+\S+[^.!?]{0,80}?\s+değil", lower))
     belki_de = len(re.findall(r"(?<!\w)belki de(?!\w)", lower))
 
     triads = 0
@@ -770,6 +773,7 @@ def measure(text):
         "colons": colons,
         "labeled_colons": labeled_colons,
         "exclamations": exclamations,
+        "stacked_exclamations": stacked_exclamations,
         "ellipses": ellipses,
         "questions": questions,
         "asil": asil,
@@ -984,7 +988,8 @@ def guess_profile(text):
         add("news", min(reported, 4) * 0.8, "aktarım fiilleri")
 
     # marketing
-    promo = len(re.findall(r"(?<!\w)(indirim|kampanya|fırsat|hemen|kaçırmayın|keşfedin|ücretsiz|sınırlı|sizi bekliyor|hazır olun)", lower))
+    promo = len(re.findall(r"(?<!\w)(indirim|kampanya|fırsat|hemen|kaçırmayın|keşfedin|ücretsiz|sınırlı|sizi bekliyor|hazır olun"
+                           r"|katılın|platform|çözüm|deneyin|dene|müşterilerimiz|başlamaya hazır|bir üst seviye|kredi kartı)", lower))
     if promo:
         add("marketing", min(promo, 6) * 0.7, "satış çağrısı")
     if raw.count("!") >= 2:
@@ -1060,7 +1065,7 @@ def alarms(m):
             "değişim katsayısı; 0,35 altı metronom, 0,40 ve üstü insan aralığı")
         add("Geniş zamanla biten", pct(m["aorist_share"]),
             "alarm" if m["aorist_share"] > 0.40 else "warn" if m["aorist_share"] > 0.30 else "ok",
-            "§56: okura dönük metinde kof genel doğru; tanım, kural ve şartnamede doğal")
+            "§56: okura dönük gövdede kof genel doğru; tanım, kural, şartname, slogan ve başlıkta doğal")
     add("\"olur\"", str(m["olur"]), "alarm" if m["olur"] >= 2 else "warn" if m["olur"] == 1 else "ok",
         "§56: \"ücretsiz olur\" yerine okuru özne yap, işin fiilini kullan")
     errors = m.get("suffix_errors", [])
@@ -1114,7 +1119,11 @@ def alarms(m):
         "\"X, Y ve Z\"")
     n = total(m["ai_words"])
     add("Yapay zeka kelimeleri", f"{n} ({', '.join(m['ai_words'])})" if n else "0",
-        "alarm" if n * 100 / w > 1.5 else "warn" if n >= 2 else "ok", "")
+        # one soft word is not a tell (human slogans: "ezber bozan", "vazgeçilmez", "yenilikçi"); clustering is
+        "alarm" if n >= 3 or (n >= 2 and n * 100 / w > 1.5) else "warn" if n >= 1 else "ok",
+        "tek kelime iz değil, kümelenme iz (§8)")
+    add("Art arda ünlem", str(m.get("stacked_exclamations", 0)), "alarm" if m.get("stacked_exclamations") else "ok",
+        "\"!!\": insan kampanya metninde görülmüyor; tek ünlem iz değil")
     n = total(m["tech_buzzwords"])
     add("Teknoloji moda sözleri", f"{n} ({', '.join(m['tech_buzzwords'])})" if n else "0",
         "alarm" if n >= 3 else "warn" if n >= 1 else "ok", "dijital dönüşüm, uçtan uca ...")

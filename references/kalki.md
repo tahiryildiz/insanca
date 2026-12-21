@@ -13,6 +13,8 @@ Cümledeki bütün kelimeler Türkçe, dil bilgisi de kusursuz, ama altta İngil
 
 Kelime kelime doğru. Ama Türkçe aynı şeyi çoğu zaman doğrudan söylüyor: "hata azaldı", "performans arttı". Sorun çevirinin doğruluğu değil, ilişkinin hangi kelimelerle kurulduğu.
 
+Kalkı tek başına yapay zeka kanıtı değil. İnsanlar da kalkı yazıyor: 2014'teki "Hayalinin peşinden git" kampanyası ve 2015'teki bir buzlu çay reklamının "... aromasından geliyor" dış sesi insan elinden. Kalkıyı doğallık için düzelt, metnin kökeni hakkında hüküm verme.
+
 Kalkının iki ağırlığı var:
 - **Doğal olmayan kalkı:** Okur doğru anlamı çıkarıyor ama cümle çeviri gibi duruyor ("iyileşme elde edildi", "bu soruya dokunuyor").
 - **Anlamı değiştiren kalkı:** Okur başka bir önerme anlıyor ("Bulgular X'i önermektedir": bulgular tavsiye etmiyor, bir çıkarımı destekliyor). Bu üslup değil anlam hatası, aşağıda ayrı bölümde.
@@ -75,8 +77,33 @@ Karar sırası:
 | close the gap | açığı kapatmak | "Bu açığı kapatmak için" → "eksiği gidermek için", "bu yüzden ... gerekiyor" | Muhasebede "açığı kapatmak" |
 | teach (a model) | öğretmek | Yazılıma talimat veriliyorsa "söylüyoruz", "tanımlıyoruz", "kuruyoruz" | İnsana öğretmek |
 | as | olarak | "Kaynak olarak gösterir" → "altında ... yazar". Üçten fazla "olarak" yığılmasın. | "Örnek olarak", "sonuç olarak" yerinde olduğunda |
+| meet (the new) X | X ile tanışın | "Karşınızda X", "Yepyeni X", ya da doğrudan ürünün yaptığı iş | Markanın yerleşik sesi: küresel markaların Türkçe sayfalarında da sık |
+| seamless(ly) | sorunsuz bir şekilde, kusursuzca, mükemmel entegrasyon | Zarfı at, sonucu yaz: "ek ayar istemeden bağlanıyor", "tek bir kamera gibi çalışıyor" | "Kesintisiz toplantılar" gibi ölçülebilir anlam |
+| (just) a tap away | bir dokunuşunuz kadar uzak | "Tek dokunuşla ulaşın" | |
+| get the most out of | en iyi şekilde yararlanın | "Nasıl kullanacağınızı görün", "daha iyi yararlanın" | |
+| trusted by N | N kişi tarafından güvenilen | "N işletme bize güveniyor", "N kişinin tercih ettiği" | |
+| join (millions, teams) | yüzlerce kuruluşa katılın | Somut sayıyla "500 milyonun üzerinde öğrenciye katıl", ya da "katıl"ı at | Gerçek üyelik: "kulübe katıl" |
+| get (the app, Premium) | uygulamayı edinin | "İndirin", "Premium'a geçin" | Uygulama mağazası Türkçesinde yerleşik, düzeltmek zorunlu değil |
+| unlock | kilidini açın | Neyin açıldığını yaz: "özel ürünlere erişin", "yaratıcılığınızı ortaya çıkarın" | Gerçek kilit, oyunda "seviye açmak" |
+| experience (isim) | deneyim | Kaynakta varsa kalabilir; kaynakta yoksa ekleme ("istediğiniz yolculuk deneyimi" şişirme). Fiil olarak "deneyimleyin" yerine "görün", "deneyin", "keyfini çıkarın" | Kaynakta geçen "deneyim" |
 
 **"Framework" ve "campaign".** "Referans çerçevesi", "kuramsal çerçeve" Türkçede yerleşik, korunur. Ama "hataları değerlendirmek için bir çerçeve" kendiliğinden yazılmasın: kavramı çöz ve "değerlendirme yöntemi", "ölçütler", "yaklaşım" yaz. "Reklam kampanyası", "bağış kampanyası" doğal; "doğrulama kampanyası başlatıldı" ise çoğu alanda "doğrulama testleri başladı" olur. Sorun kelime değil, kavramın yanlış alana taşınması.
+
+
+## Profesyonel yerelleştirmeden: fikri yeniden kurmak
+
+Küresel markaların Türkçe sayfaları (2019-2026, yaklaşık 500 İngilizce-Türkçe çift; bkz. `references/kaynaklar.md`) iki şeyi gösteriyor. Birincisi, profesyonel çeviri de kalkı yapıyor: "X ile tanışın", "deneyim", "keşfedin", "için tasarlandı" ve "bir üst seviyeye taşıyın" 2020'den beri bu sayfalarda var. Bu yüzden kalkı doğallık sorunudur, köken kanıtı değil. İkincisi, iyi çevirmen kelimeyi değil fikri taşıyor. Kelime oyunu birebir çevrilmiyor, Türkçede yeni bir oyunla kuruluyor:
+
+| İngilizce | Türkçe yerelleştirme | Yapılan |
+|---|---|---|
+| Significant others. | Bir elmanın iki yarısı. | Deyimle yeniden kurulmuş |
+| Turbo chargeable. | Şak diye şarj edin. | Yansımayla hız |
+| High tech meets low light. | Işık mı az? Çok iyi. | "X meets Y" soru-cevaba dönmüş |
+| Your inbox, in a nutshell | Gelen kutunuz, az ve öz | Deyim karşılığı |
+| Change of plans? Not a problem. | Planlarınız mı değişti? Sorun değil. | Birebir doğal, olduğu gibi kalmış |
+| Request now | Hemen çağır | Bağlamın fiili (taksi çağırmak) |
+
+Yeniden yazarken aynı yolu izle: İngilizce oyunu taşımaya çalışma, Türkçede kendi oyununu kur ya da oyunu bırakıp düz söyle. Çevirmenin iddia ekleyip çıkarabildiğini de unutma ("all-new" → "dünyanın ilk", "Get started" → "Ücretsiz test edin"); bu olgu kilidine takılır.
 
 
 ## Anlamı değiştiren kalkılar
@@ -136,6 +163,7 @@ Geniş zaman bir şeyin genel, tipik ya da kalıcı olduğunu söylüyor. Bitmi�
 - Normatif kural: "Yönetmelik verilerin izinsiz aktarılmasını yasaklar."
 - Yinelenen takvim: "Başvurular her yıl 15 Ekim'de kapanır." Açık tarih tek başına geçmiş zaman gerektirmiyor.
 - Belge göndermesi: "Bölüm 3 yöntemi tanımlar."
+- Slogan, reklam başlığı ve kampanya adı: "Kalebodur, seramik budur", "Opet'se fark eder". Sloganın omurgası geniş zaman.
 
 Tersi de geçerli: Paragraf bir algoritmayı tanımlıyorsa "Algoritma matrisi güncelledi" cümlesi "günceller"den daha iyi değil, daha kötü.
 

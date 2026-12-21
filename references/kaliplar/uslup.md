@@ -47,15 +47,17 @@ Nihai metni teslim etmeden önce `—` ve `–` için tara. Satır başı konuş
 > Güncellemeyle arayüz yenilendi, sayfalar daha hızlı açılıyor ve mesajlaşma artık uçtan uca şifreli.
 
 
-### 25. Başlıklarda Her Kelimenin Büyük Harfle Yazılması
+### 25. Başlıkta Bağlaç ve Edatın Büyük Yazılması
 
-**Sorun:** Türkçe başlık geleneğinde ya tamamı büyük yazılır ya da yalnızca ilk kelime ve özel adlar büyük olur. "Her Kelimenin İlk Harfi Büyük" düzeni İngilizce title case kalıntısıdır. (TDK'ye göre başlıklarda "ve", "ile", "de" gibi bağlaçlar zaten küçük yazılır; yapay zeka bunları da büyütür.)
+**Sorun:** Her kelimesi büyük başlığın kendisi iz değil: TDK alt başlıkta kelimelerin ilk harfinin büyük yazılmasına izin veriyor; Türk reklamlarında kampanya adlarının çoğu, slogan ve başlıkların üçte biri, kurum ve konferans sunumlarının neredeyse hepsi böyle yazılıyor (bkz. `references/kaynaklar.md`, korpus ölçümü). İnsanlar bu düzende bağlaç ve edatı küçük bırakıyor: "Herkes için Devops", "Gelir ve Kar Üzerinden Alınan Vergiler". Yapay zeka İngilizce title case alışkanlığıyla "ve", "ile", "için", "de", "mi" sözcüklerini de büyütüyor. İkinci iz aynı metinde iki düzenin karışması: bir başlık cümle düzeninde, öbürü her kelimesi büyük. Düzyazı başlığında (blog, makale ara başlığı) cümle düzeni daha doğal; ama yazarın tutarlı tercihine dokunma.
 
 **Önce:**
 > ## Dijital Pazarlamada Yapay Zekanın Yükselişi Ve Geleceği
 
 **Sonra:**
 > ## Dijital pazarlamada yapay zekanın yükselişi
+
+Ya da her kelimesi büyük düzen korunacaksa: "Dijital Pazarlamada Yapay Zekanın Yükselişi ve Geleceği".
 
 
 ### 26. Emoji
@@ -141,7 +143,7 @@ Nihai metni teslim etmeden önce `—` ve `–` için tara. Satır başı konuş
 **Sorun:** Türkçe yapay zeka metinlerinde tekrarlayan mekanik hatalar ve tikler:
 - Gereksiz virgül: özneden veya "sayesinde" gibi edat öbeklerinden sonra İngilizce alışkanlığıyla atılan virgüller.
 - Noktalı virgül bolluğu: Türkçede seyrek kullanılan noktalı virgülün her iki cümlede bir belirmesi (çoğu zaman kaldırılan uzun tirenin kılık değiştirmiş hali).
-- Şapkalı harfler: model "hâlâ", "zekâ", "kâr" gibi şapkalı yazımları sever ve çoğu zaman aynı metinde tutarsız kullanır. Gündelik ve dijital Türkçede şapka artık yaygın değil; yeniden yazımda şapkalı harf kullanma ("hala", "zeka", "imkan" yaz). Anlamın gerçekten karışacağı nadir yerlerde kelimeyi değiştir ya da bağlamı netleştir. (Yazarın kendi örneği şapkalıysa ses kalibrasyonu kazanır: onun tercihine uy.)
+- Şapkalı harfler: model "hâlâ", "zekâ", "kâr" gibi şapkalı yazımları sever ve çoğu zaman aynı metinde tutarsız kullanır. Gündelik ve dijital Türkçede şapka artık yaygın değil; yeniden yazımda şapkalı harf kullanma ("hala", "zeka", "imkan" yaz). Anlamın gerçekten karışacağı nadir yerlerde kelimeyi değiştir ya da bağlamı netleştir. (Yazarın kendi örneği şapkalıysa ses kalibrasyonu kazanır: onun tercihine uy.) Marka metninde, başlıkta ya da sloganda anlam ayıran şapkayı koru: "Kârlı bir yatırım" başlığını "Karlı"ya çevirmek anlamı değiştiriyor.
 - Bağlaç olan "de/da"nın bitişik yazılması veya tersi; bunu her zaman düzelt.
 - Kıvrık tırnak (“ ” ‘ ’): İngilizce tipografi kalıntısı; Türkçe dedektör rehberleri de ayrı bir işaret olarak sayıyor. Düz tırnak kullan ve metin boyunca tutarlı ol.
 - Rakam ve saat: Ondalık virgülle (%42,5), binlik noktayla (10.000), yüzde işareti önde (%25), saat noktayla (14.30) yazılır. Arayüz, log ve kod metnindeki 14:30'a dokunma.
