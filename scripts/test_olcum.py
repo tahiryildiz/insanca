@@ -38,6 +38,10 @@ PRIVATE = os.environ.get("INSANCA_OZEL_TESTLER") or os.path.join(os.path.expandu
 # a calque pattern that fires on more than KORPUS_LIMIT of them is too broad, and any suffix-harmony hit is a bug.
 KORPUS = os.environ.get("INSANCA_OZEL_KORPUS") or os.path.join(os.path.expanduser("~"), ".claude", "insanca-ozel", "korpus")
 KORPUS_LIMIT = 3
+# Pre-AI student essays (Bilkent Turkish Writings v1, 2014-2018, academic-use licence): private, never in the repo.
+# Essays are long, so the limit is a share of texts; suffix hits are only counted, students make real spelling errors.
+DENEME = os.environ.get("INSANCA_OZEL_DENEME") or os.path.join(os.path.expanduser("~"), ".claude", "insanca-ozel", "korpus-deneme")
+DENEME_LIMIT = 0.005
 
 
 def check(case):
@@ -113,6 +117,26 @@ def korpus_guard():
     return rows, failures
 
 
+def deneme_guard():
+    """Fire every calque pattern on the private essay corpus. Returns (texts, failures, suffix_hit_count)."""
+    texts = []
+    for f in sorted(glob.glob(os.path.join(DENEME, "*.tsv"))):
+        with open(f, encoding="utf-8") as fh:
+            next(fh, None)
+            texts += [line.rstrip("\n").split("\t", 1)[1] for line in fh if "\t" in line]
+    if not texts:
+        return [], [], 0
+    lowered = [olcum.tr_lower(t) for t in texts]
+    failures = []
+    for label, rx, _ in olcum.load_translation_patterns():
+        hits = [t for t in lowered if rx.search(t)]
+        if len(hits) > DENEME_LIMIT * len(texts):
+            sample = "; ".join(h[max(0, rx.search(h).start() - 30):rx.search(h).end() + 10] for h in hits[:3])
+            failures.append(f"çeviri kalıbı \"{label}\" {len(hits)} kompozisyona takılıyor "
+                            f"(sınır %{DENEME_LIMIT * 100:g}): {sample}")
+    return texts, failures, sum(1 for t in texts if olcum.suffix_errors(t))
+
+
 def load(path):
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
@@ -150,6 +174,12 @@ def main():
         failed += 1
         print(f"  ✗ [korpus] {line}")
     note += f" · korpus: {len(korpus_rows)} insan metni (2022 ve öncesi)" if korpus_rows else " · korpus yok"
+    essays, essay_failures, essay_suffix = deneme_guard()
+    for line in essay_failures:
+        failed += 1
+        print(f"  ✗ [deneme] {line}")
+    note += (f" · deneme: {len(essays)} kompozisyon (2014-2018, ek uyumu {essay_suffix} metinde, yalnız sayıldı)"
+             if essays else "")
     print(f"\n{passed} geçti, {failed} kaldı, {reported} yalnız raporlandı{note}")
     sys.exit(1 if failed else 0)
 

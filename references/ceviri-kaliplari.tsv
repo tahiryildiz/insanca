@@ -3,9 +3,9 @@
 # Liste güvenlik ağıdır, Süreç'teki çeviri testinin yerini tutmaz.
 # Yeni kalıp eklerken örneği sen yaz: gerçek müşteri metni, kişi ya da kurum adı koyma; bu dosya açık kaynak.
 # Eklediğin her kalıp için tests/ altına bir yakalanan ve bir temiz örnek de koy, sonra python3 scripts/test_olcum.py çalıştır.
-peşinden gitmek (follow)	peşinden\s+gid|peşinden\s+git	Bu rapor geçen haftaki toplantının peşinden gidiyor.
--e dokunmak (touch on)	(?<!diş)(?:[ae]|y[ae])\s+dokun(?:uyor|uyorlar|ur|urlar|an)\b	Üç bölüm de bu soruya dokunuyor.
--den gelmek, kaynak anlamında (come from)	\w+n[dt][ae]n\s+gel(?:iyor|ir|di|miş|mektedir)\b	Bu rakam müşteri anketinden geliyor.
+peşinden gitmek (follow)	(?<!\w)(?:toplantı|e-?posta|mail|sunum|rapor|bölüm|adım|sürüm|güncelleme|duyuru|lansman|mesaj|aşama|etkinlik|karar|açıklama|yazı)\w*\s+peşinden\s+gi[dt]	Bu rapor geçen haftaki toplantının peşinden gidiyor.
+-e dokunmak (touch on)	(?<!\w)(?:soru|konu|mesele|sorun|nokta|başlı[kğ]|tema|ayrıntı|detay|husus|probl|e-?posta|mail|mesaj|istek|talep|madde)\w*\s+dokun(?:uyor|uyorlar|ur|urlar|an)\b	Üç bölüm de bu soruya dokunuyor.
+-den gelmek, kaynak anlamında (come from)	(?<!\w)(?:anket|veri|rapor|kaynak|araştırma|çalışma|analiz|ölçüm|sistem|api|sunucu|tablo|dosya|belge|istatisti[kğ]|model|deney|test|cevap|cevab|yanıt|e-?posta|mail|mesaj|yorum)\w*n[dt][ae]n\s+gel(?:iyor|ir|di|miş|mektedir)\b	Bu rakam müşteri anketinden geliyor.
 açığı kapatmak (close the gap)	açı[ğk]\w*\s+kapat	Bu açığı kapatmak için yeni bir ekip kurduk.
 bunu kapatmak (cover this)	bunu\s+kapatmak\s+için	Bunu kapatmak için dışarıdan destek lazım.
 e-posta zinciri (email thread)	e-?posta\s+zincir	Ayrıntılar e-posta zincirinde duruyor.
@@ -21,7 +21,7 @@ X faktörü ile (by a factor of)	\d+\s+faktörü\s+ile	Yeni filtre gürültüyü
 iyileşme elde etmek (achieve)	(?<!\w)(?:iyileşme|artış|azalma|düşüş|gelişme)\w*\s+elde\s+edil	Hata oranında belirgin bir iyileşme elde edildi.
 artış deneyimlemek (experience)	(?<!\w)(?:artış|düşüş|azalma|hata|gecikme|kayıp|büyüme)\w*\s+deneyiml[ei]	Satışlar ilk çeyrekte bir düşüş deneyimledi.
 sorunu adreslemek (address)	(?<!\w)(?:problem|sorun|risk|soru|ihtiyac|ihtiyaç|endişe|eksik|açık)\w*\s+adresl[ei]	Yeni sürüm bu sorunları adresliyor.
-ölçülebilir şeye sahip olmak (have)	(?<!\w)(?:maliyet|etki|özelli[kğ]|kapasite|performans|avantaj|dezavantaj)\w*\s+sahip(?:tir|ti|ler|)\b	Yöntem yüksek bir hesaplama maliyetine sahiptir.
+ölçülebilir şeye sahip olmak (have)	(?<!\w)(?:maliyet\w*|kapasite\w*|performans\w*|avantaj\w*|dezavantaj\w*|özelliğine)\s+sahip(?:tir|ti|ler|)\b	Yöntem yüksek bir hesaplama maliyetine sahiptir.
 karar gerçekleştirmek, cevap sağlamak (perform, provide)	(?<!\w)karar\s+gerçekleştir|(?<!\w)(?:cevap|yanıt)\s+sağl[aı]	Ekip müşterilere hızlı cevap sağlıyor.
 risk sergilemek (exhibit)	(?<!\w)(?:risk|hassasiyet|duyarlılık)\w*\s+sergil[ei]	Bu yapı yüksek bir risk sergiliyor.
 davranışı yakalamak (capture)	(?<!\w)(?:davranış|eğilim|örüntü|ilişki|dinamik)\w*(?:\s+\w+){0,2}?\s+yakal(?:ar|ıyor|amaktadır|adı|amış)	Model kullanıcı davranışını iyi yakalıyor.
