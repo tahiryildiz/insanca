@@ -39,6 +39,7 @@ import re
 import statistics
 import sys
 import tempfile
+import unicodedata
 from collections import Counter
 
 # ---------------------------------------------------------------- helpers
@@ -55,7 +56,7 @@ LETTER_RE = re.compile(r"[^\W\d_]")
 ABBREVIATIONS = {
     "dr", "prof", "doç", "yrd", "av", "sn", "bkz", "vb", "vs", "örn", "no", "st",
     "op", "uzm", "alb", "gen", "yy", "sf", "s", "c", "ltd", "şti", "inc", "co",
-    "mr", "mrs", "ms", "jr", "sr", "ör", "çev", "haz", "ed", "der",
+    "mr", "mrs", "ms", "jr", "sr", "ör", "çev", "haz", "ed", "t.c",
 }
 
 
@@ -216,17 +217,19 @@ SCALES = ["", "bin", "milyon", "milyar", "trilyon"]
 # K and H are left out: TDK reads them ke/he (TDK'ye), but ka/ha is just as alive (SGK'ya, CHP'ye/CHP'ya),
 # so either harmony can be right and only consistency within a text matters.
 FRONT_FINAL_LETTERS = set("BCÇDFGĞJLMNPSŞTVZ")
-NUMBER_SUFFIX_RE = re.compile(r"(?<![\w.,])(%?)(\d+(?:[.,]\d+)*)['’]([a-zçğıöşü]+)")
+NUMBER_SUFFIX_RE = re.compile(r"(?<![\w.,])(%?)(\d+(?:[.,:]\d+)*)['’]([a-zçğıöşü]+)")
 ABBREVIATION_SUFFIX_RE = re.compile(r"(?<![\w])([A-ZÇĞİÖŞÜ]{2,6})['’]([a-zçğıöşü]+)")
 
 
 def spoken_last_word(number):
     """The last word heard when a Turkish reader says this number: 2026 -> altı, 2000 -> bin, 10.30 -> otuz."""
-    if re.fullmatch(r"\d{1,2}\.\d{2}", number):          # clock time 10.30, 09.00
-        hour, minute = number.split(".")
+    if re.fullmatch(r"\d{1,2}[.:]\d{2}", number):       # clock time 10.30, 09:00
+        hour, minute = re.split(r"[.:]", number)
         number = minute if int(minute) else hour
     elif "," in number:                                    # decimal 2,5 -> beş
         number = number.split(",")[-1]
+    elif not re.fullmatch(r"\d{1,3}(?:\.\d{3})*|\d+", number):  # version or date: 2.0 -> sıfır
+        number = number.split(".")[-1]
     number = number.replace(".", "")                       # thousands separator 1.250
     if not number.isdigit():
         return None
@@ -251,7 +254,7 @@ def harmony_problem(word, suffix):
     """Why this suffix does not fit the spoken word, or None. Checks frontness, rounding and d/t, nothing else."""
     vowels = [c for c in word if c in FRONT_VOWELS | BACK_VOWELS]
     suffix_vowels = [c for c in suffix if c in FRONT_VOWELS | BACK_VOWELS]
-    if not vowels or not suffix_vowels:
+    if not vowels or not suffix_vowels or suffix in ("ken", "yken"):  # -ken never changes: 16'yken
         return None
     last, first = vowels[-1], suffix_vowels[0]
     if (last in FRONT_VOWELS) != (first in FRONT_VOWELS):
@@ -488,8 +491,10 @@ def parse(text):
 
     paragraphs, sentences, paragraph_sentences, fragments = [], [], [], []
     for b in blocks:
-        if any(m for _, m in b) or len(b) > 1 and all(len(words(s)) < 12 for s, _ in b):
-            parts = [s for s, _ in b]  # list or dialogue: every line is its own unit
+        if any(m for _, m in b) or (len(b) > 1 and all(len(words(s)) < 12 for s, _ in b)
+                                        and not any(s[:1].islower() for s, _ in b[1:])):
+            # list or dialogue: every line is its own unit; a line starting in lowercase is a hard-wrapped sentence
+            parts = [s for s, _ in b]
         else:
             parts = [" ".join(s for s, _ in b)]
         paragraphs.append(" ".join(parts))
@@ -558,7 +563,8 @@ def split_sentences(p):
             continue  # "19. yüzyıl", "vb. ile", "gitti... ve"
         if mark == ".":
             previous = re.findall(r"[^\s(]+$", p[start:m.start(1)])
-            if previous and tr_lower(previous[0]).strip(".") in ABBREVIATIONS:
+            if previous and (tr_lower(previous[0]).strip(".") in ABBREVIATIONS
+                             or re.fullmatch(r"[A-ZÇĞİÖŞÜ]|[IVX]+|\d{1,2}", previous[0])):  # M. Kemal, II. Murat, 1. Dünya
                 continue
         part = p[start:m.end(1)].strip()
         if part:
@@ -1282,14 +1288,14 @@ def save_text(name, text):
 def read(source):
     """Reads a text from standard input (-), a file, or a name saved earlier with --save."""
     if source == "-":
-        return sys.stdin.read()
+        return unicodedata.normalize("NFC", sys.stdin.read())
     # a short name without a dot or slash is a saved text first, a file in the current folder second
     if SAVED_NAME_RE.match(source) and os.path.exists(os.path.join(saved_dir(), source + ".txt")):
         with open(os.path.join(saved_dir(), source + ".txt"), encoding="utf-8") as f:
-            return f.read()
+            return f.read()  # already normalized by the call that saved it
     if os.path.exists(source):
-        with open(source, encoding="utf-8") as f:
-            return f.read()
+        with open(source, encoding="utf-8-sig") as f:
+            return unicodedata.normalize("NFC", f.read())
     sys.exit(f"Metin bulunamadı: {source!r} ne bir dosya ne de --save ile saklanmış bir ad.")
 
 
@@ -1342,6 +1348,9 @@ def main(argv=None):
     ap.add_argument("--guide", nargs="?", const="", metavar="GENRE_OR_SECTOR",
                     help="print the writing guides for the guessed genre and sector, or the guide for the genre or sector given")
     args = ap.parse_args(argv)
+    # Windows pipes default to cp1254, which has no "✓"
+    sys.stdin.reconfigure(encoding="utf-8-sig")
+    sys.stdout.reconfigure(encoding="utf-8")
 
     if args.text is None:
         if args.guide:
