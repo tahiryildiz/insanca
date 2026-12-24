@@ -137,6 +137,15 @@ def deneme_guard():
     return texts, failures, sum(1 for t in texts if olcum.suffix_errors(t))
 
 
+def version_guard():
+    """Claude Code updates an installed plugin only when plugin.json's version changes, so it must follow SKILL.md."""
+    with open(os.path.join(ROOT, "SKILL.md"), encoding="utf-8") as f:
+        skill = next((line.split(":", 1)[1].strip() for line in f if line.startswith("version:")), None)
+    with open(os.path.join(ROOT, ".claude-plugin", "plugin.json"), encoding="utf-8") as f:
+        plugin = json.load(f).get("version")
+    return [] if skill == plugin else [f"SKILL.md {skill}, .claude-plugin/plugin.json {plugin}: ikisi aynı olmalı"]
+
+
 def load(path):
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
@@ -180,6 +189,9 @@ def main():
         print(f"  ✗ [deneme] {line}")
     note += (f" · deneme: {len(essays)} kompozisyon (2014-2018, ek uyumu {essay_suffix} metinde, yalnız sayıldı)"
              if essays else "")
+    for line in version_guard():
+        failed += 1
+        print(f"  ✗ [sürüm] {line}")
     print(f"\n{passed} geçti, {failed} kaldı, {reported} yalnız raporlandı{note}")
     sys.exit(1 if failed else 0)
 
