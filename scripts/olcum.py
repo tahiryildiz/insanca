@@ -336,9 +336,10 @@ def translation_hits(text):
 # Inspired by MeaningPreservationGate in KemalG-u/karincaai-algoritma-ornekleri (MIT). A rewrite reorders sentences, so
 # values are compared as multisets, not in order; negation is left out on purpose because §9 removes "değil" by design.
 
-FACT_NUMBER_RE = re.compile(r"(?<![\w.,])%?\d+(?:[.,]\d+)*%?")
+FACT_NUMBER_RE = re.compile(r"(?:(?<![\w.,])|(?<=\b[vV]))%?\d+(?:[.,:]\d+)*%?")
 FACT_UNITS = sorted(("mg g kg gram kilogram miligram ml lt litre km m cm mm metre saat dakika saniye sn ms gün hafta ay "
-                     "yıl tl lira kuruş dolar euro avro mb gb tb kişi adet").split(), key=len, reverse=True)
+                     "yıl tl lira kuruş dolar euro avro mb gb tb kişi adet "
+                     "bin milyon milyar trilyon").split(), key=len, reverse=True)
 # number + the word after it; the unit is decided in _unit_key so that "4 saate" and "4 güne" keep their suffixes
 FACT_UNIT_RE = re.compile(r"(?<![\w.,])(\d+(?:[.,]\d+)*)\s*([A-Za-zÇĞİÖŞÜçğıöşü]+)")
 
@@ -347,10 +348,10 @@ def _unit_key(m):
     word = tr_lower(m.group(2))
     for unit in FACT_UNITS:
         # short units (m, g, ay, tl) only as the whole word; longer ones may carry a suffix (saate, güne, kişiye)
-        if word == unit or (len(unit) >= 3 and word.startswith(unit)):
+        if word == unit or (len(unit) >= 3 and unit != "bin" and word.startswith(unit)):
             return f"{m.group(1)} {unit}"
     return None
-FACT_URL_RE = re.compile(r"https?://[^\s)>\]]+")
+FACT_URL_RE = re.compile(r"https?://[^\s)>\]'’]+")
 FACT_CODE_RE = re.compile(r"`[^`\n]+`")
 PROPER_RE = re.compile(r"^[A-ZÇĞİÖŞÜ][\wçğıöşüÇĞİÖŞÜ.&-]*")
 
@@ -379,7 +380,8 @@ def _proper_nouns(text, every_capital=False):
 def _same_name(a, b):
     a, b = tr_lower(a), tr_lower(b)
     stem = min(len(a), len(b), max(4, min(len(a), len(b)) - 3))
-    return a[:stem] == b[:stem]
+    # Cuma/Cumartesi and Pazar/Pazartesi share a stem but not a date
+    return a[:stem] == b[:stem] and all(a.startswith(d) == b.startswith(d) for d in ("cumartesi", "pazartesi"))
 
 
 def fact_lock(before_text, after_text):
@@ -391,9 +393,9 @@ def fact_lock(before_text, after_text):
         return sorted((a - b).elements()), sorted((b - a).elements())
 
     result = {}
-    for label, rx, key in (("sayı", FACT_NUMBER_RE, lambda m: m.group(0)),
+    for label, rx, key in (("sayı", FACT_NUMBER_RE, lambda m: re.sub(r"^(\d{1,2}):(\d{2})$", r"\1.\2", m.group(0))),
                            ("birimli değer", FACT_UNIT_RE, _unit_key),
-                           ("bağlantı", FACT_URL_RE, lambda m: m.group(0)),
+                           ("bağlantı", FACT_URL_RE, lambda m: m.group(0).rstrip(".,;:!?")),
                            ("kod", FACT_CODE_RE, lambda m: m.group(0))):
         lost, added = diff(bag(rx, before_text, key), bag(rx, after_text, key))
         result[label] = {"kaybolan": lost, "eklenen": added}
@@ -1348,16 +1350,16 @@ def main(argv=None):
             print(named_guide(args.guide) or f"Bu tür ya da alan için rehber yok: {args.guide}")
             return
         ap.error("a text is required")
+    before_text = read(args.before) if args.before else None  # once, and before --save can overwrite the name
     text = read(args.text)
     if args.save:
         save_text(args.save, text)
     # the genre is guessed from the original: with --before that is the earlier version
-    profile = guess_profile(read(args.before) if args.before else text)
+    profile = guess_profile(text if before_text is None else before_text)
     if args.profile:
         print(json.dumps(profile, ensure_ascii=False, indent=1) if args.json else profile_line(profile))
         return
     m = measure(text)
-    before_text = read(args.before) if args.before else None
     b = measure(before_text) if before_text is not None else None
     lock = fact_lock(before_text, text) if before_text is not None else None
     voice = measure(read(args.ses)) if args.ses else None
